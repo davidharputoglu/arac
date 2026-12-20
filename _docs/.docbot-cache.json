@@ -1838,6 +1838,698 @@
       "generated_at": "2026-12-20T12:23:42Z",
       "model": "gpt-5-mini",
       "source_sha": "0cbf507ae53889b304f76a106441e6c6d7597bad"
+    },
+    "src/i18n/locales/fr.ts": {
+      "description": {
+        "classes": [
+          {
+            "base_classes": [],
+            "is_abstract": false,
+            "is_dataclass": false,
+            "is_enum": false,
+            "is_protocol": true,
+            "is_pydantic_model": false,
+            "line_end": 161,
+            "line_start": 161,
+            "name": "Messages",
+            "qualified_name": "Messages",
+            "response": {
+              "purpose": "The Messages interface defines the TypeScript shape for the French localization object exported from src/i18n/locales/fr.ts. It specifies the contract that the French translations must satisfy so the rest of the codebase can consume localized strings in a type-safe manner.\n",
+              "responsibilities": [
+                "Describe the expected structure and keys of the French translation object",
+                "Provide compile-time type checking to ensure all required message entries are present and correctly typed",
+                "Serve as a single source of truth for the shape of localization data used by the French locale file",
+                "Facilitate safe consumption of localized strings by other parts of the application"
+              ],
+              "role_in_module": "Within the fr.ts file, Messages acts as the type declaration for the exported French messages object. It ensures the module exports a translation object that conforms to the application-wide i18n expectations."
+            }
+          }
+        ],
+        "extraction_quality": "structural",
+        "file_path": "src/i18n/locales/fr.ts",
+        "functions": [],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Declare the Messages interface that specifies the expected structure of French translation entries.",
+            "Provide the MessageKey type that represents the set of valid message keys derived from the fr message object.",
+            "Serve as the TypeScript locale module for French translations, binding type definitions to the runtime message map."
+          ],
+          "notable_patterns": [
+            "Defines a TypeScript interface to represent the shape of localization messages.",
+            "Uses keyof typeof to derive a key union type from a runtime object (MessageKey)."
+          ],
+          "summary": "This TypeScript module represents the French localization surface for the application. It declares an interface named Messages that describes the shape of the translation payload expected from this locale module, and it exposes a module-level type alias MessageKey which is defined as the union of the keys of the runtime fr object (keyof typeof fr). The file therefore ties a compile-time shape (Messages) to the actual message object keys to ensure consistency between the declared structure and the concrete French message map.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 500,
+        "tokens_output": 608
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:24:45Z",
+      "model": "gpt-5-mini",
+      "source_sha": "fa939e0d9ab453c5ee4523b3d5c9a1dd567c1a7c"
+    },
+    "src/i18n/locales/it.ts": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "structural",
+        "file_path": "src/i18n/locales/it.ts",
+        "functions": [],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Declare and export the Italian set of localized messages that implement the shared Messages type.",
+            "Import the Messages type from the French locale module to enforce type compatibility with other locale message objects.",
+            "Serve as the central place to add or update Italian translations used throughout the application."
+          ],
+          "notable_patterns": [
+            "type-only import for cross-locale message shape enforcement"
+          ],
+          "summary": "This TypeScript module provides Italian locale support for the application's internationalization system. It imports the Messages type from the French locale module to ensure any exported message object conforms to the shared Messages shape, and it is intended to contain the Italian translations that the rest of the app will consume for UI text and labels.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 338,
+        "tokens_output": 230
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:24:42Z",
+      "model": "gpt-5-mini",
+      "source_sha": "c918127900ad3c73721208388d0dff211621cf05"
+    },
+    "src/i18n/locales/kk.ts": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "structural",
+        "file_path": "src/i18n/locales/kk.ts",
+        "functions": [],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Provide a Kazakh (kk) locale module that supplies localized message strings for the application.",
+            "Use the Messages type from the French locale module to enforce a consistent message shape across locales.",
+            "Serve as an import target for the i18n system so Kazakh translations can be loaded and used where needed."
+          ],
+          "notable_patterns": [
+            "Type-only import for ensuring locale object shape (import type { Messages } from './fr')",
+            "Locale file pattern that pairs a language code filename (kk) with a shared Messages type"
+          ],
+          "summary": "This TypeScript module is a locale file for the Kazakh language (kk). It references a Messages type from the French locale module to ensure the exported message object conforms to the shared message shape used across locales. The file is intended to contain the localized message strings for the application, typed to match the Messages interface so consumers can rely on a consistent structure when loading or using Kazakh translations.\n\nBy importing the Messages type from './fr', the module aligns its exports with the established message contract used by other locale modules. Consumers of this file import the default/localized object to display Kazakh-language UI text, error messages, and other i18n content in a type-safe manner.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 338,
+        "tokens_output": 343
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:24:42Z",
+      "model": "gpt-5-mini",
+      "source_sha": "db956d4c3d99036a3101ac29b1ff921aea08e9b6"
+    },
+    "src/i18n/locales/ky.ts": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "structural",
+        "file_path": "src/i18n/locales/ky.ts",
+        "functions": [],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Declare and export the Kyrgyz (ky) locale messages data for the application.",
+            "Use the Messages type imported from './fr' to type the exported messages object.",
+            "Provide a drop-in locale module that matches the shape expected by the rest of the i18n system."
+          ],
+          "notable_patterns": [
+            "imports a type-only definition from a sibling locale module ('import type { Messages } from \"./fr\"')"
+          ],
+          "summary": "This TypeScript module provides a locale-specific messages object for the Kyrgyz (ky) locale. It imports the Messages type from a nearby French locale module to apply a consistent type shape to the exported messages object, ensuring the exported data conforms to the expected structure used by the i18n system.\n\nThe file contains no classes or functions; its role is to host and export locale data typed with the Messages interface. Consumers of this module will import the ky messages object to supply Kyrgyz translations where the application expects the Messages shape.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 338,
+        "tokens_output": 290
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:24:43Z",
+      "model": "gpt-5-mini",
+      "source_sha": "5417752e3099eac2655f92e39cafcc5265de44d0"
+    },
+    "src/i18n/locales/pt.ts": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "structural",
+        "file_path": "src/i18n/locales/pt.ts",
+        "functions": [],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Declare and export the Portuguese message catalog used by the internationalization system.",
+            "Conform the exported data to the Messages type imported from './fr' to ensure shape consistency.",
+            "Provide a single location for Portuguese translations so other modules can import localized strings."
+          ],
+          "notable_patterns": [
+            "Imports a Messages type from a sibling locale module ('./fr'), indicating typed locale objects.",
+            "Implements a locale-specific module pattern where each language lives in its own file."
+          ],
+          "summary": "This TypeScript module provides the Portuguese (pt) localization for the application's user-facing messages. It references a Messages type from a sibling module ('./fr'), indicating that the exported data conforms to that shape. The file's role is to supply the translated message catalog for Portuguese consumers of the i18n system, matching the structure expected by other locale modules in the codebase.\n\nAs a locale file, it is intended to be imported wherever localized strings are required. It serves as a typed container for message keys and their Portuguese translations, ensuring consistency with the Messages contract defined elsewhere in the repository.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 338,
+        "tokens_output": 311
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:24:42Z",
+      "model": "gpt-5-mini",
+      "source_sha": "454a0f47e22e88e8b01a1f176160a85bfc191f19"
+    },
+    "src/i18n/locales/tk.ts": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "structural",
+        "file_path": "src/i18n/locales/tk.ts",
+        "functions": [],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Import the Messages type from the './fr' module to express the expected shape of the localization object.",
+            "Provide and export a message catalog for the 'tk' (Turkmen) locale that adheres to the Messages type.",
+            "Serve as a source of localized strings for the application\u2019s internationalization system.",
+            "Ensure TypeScript type safety for locale data by using a type-only import for the Messages contract."
+          ],
+          "notable_patterns": [
+            "Uses a type-only import (import type) to depend on a Messages type without creating a runtime dependency",
+            "Module is structured as a locale bundle intended to export a plain object of translated messages"
+          ],
+          "summary": "This TypeScript module represents a localization bundle for the 'tk' (Turkmen) locale. It imports the Messages type from a sibling locale module ('./fr') and is intended to declare and export an object that conforms to that Messages type so the rest of the application can consume Turkmen translations in a type-safe manner. The file contains no classes or functions; its role is to hold locale-specific data structured according to the Messages type contract.\n\nIn practice, this file is part of the i18n/locales directory and is responsible for providing the Turkmen-language message catalog. By using a type-only import of Messages it ensures that the exported message object matches the shape expected by the broader localization system without adding runtime dependencies on the French locale module.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 338,
+        "tokens_output": 379
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:24:43Z",
+      "model": "gpt-5-mini",
+      "source_sha": "c5411b7bdfd797a914eec3aca4fa8585564e93c6"
+    },
+    "src/i18n/locales/tr.ts": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "structural",
+        "file_path": "src/i18n/locales/tr.ts",
+        "functions": [],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Provide the Turkish localization data for the application's i18n system.",
+            "Import the Messages type from the French locale to ensure the Turkish messages conform to the same shape and typings.",
+            "Export the Turkish messages object so it can be consumed by the rest of the application as a locale module."
+          ],
+          "notable_patterns": [
+            "Imports a locale-specific type (Messages) from another locale module to enforce consistent shape across locales.",
+            "Follows a per-locale module pattern under src/i18n/locales for organizing translations."
+          ],
+          "summary": "This TypeScript module defines the Turkish (tr) localization for the application and imports the Messages type from the French locale file to ensure the exported message set conforms to the shared message shape. The file exists as one of the locale modules under src/i18n/locales and is responsible for providing the localized strings for Turkish consumers of the internationalization system while using the imported Messages type to preserve type safety across locales.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 337,
+        "tokens_output": 284
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:24:43Z",
+      "model": "gpt-5-mini",
+      "source_sha": "71fba9e4fb2c0a0503ee3064187f245528cfdab0"
+    },
+    "src/i18n/locales/tt.ts": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "structural",
+        "file_path": "src/i18n/locales/tt.ts",
+        "functions": [],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Import the Messages type definition from the French locale module to reuse the established message shape.",
+            "Provide a typed container for Tatar (tt) translation strings that matches the Messages interface expected by the application.",
+            "Serve as the locale-specific module that other parts of the codebase import to obtain Tatar translations."
+          ],
+          "notable_patterns": [
+            "uses a type-only import to reuse message shape definitions across locale files"
+          ],
+          "summary": "This file is a TypeScript locale module for the Tatar language variant (tt). It imports the Messages type from the French locale module ('./fr') to ensure the exported messages object conforms to the same shape used across locales. The file's purpose is to hold the typed collection of translation strings for the Tatar locale so that the rest of the application can consume localized messages with compile-time type checking.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 338,
+        "tokens_output": 325
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:24:43Z",
+      "model": "gpt-5-mini",
+      "source_sha": "58b08adf082803782d4c773ff22c55a56afca496"
+    },
+    "src/i18n/locales/ug.ts": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "structural",
+        "file_path": "src/i18n/locales/ug.ts",
+        "functions": [],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Declare and export a messages object containing Uyghur translations for the application.",
+            "Use the imported Messages type to ensure the exported object matches the expected locale structure.",
+            "Serve as the module that i18n consumers import when the Uyghur locale is selected."
+          ],
+          "notable_patterns": [
+            "imports a type-only Messages definition from a sibling locale module",
+            "module acts as a data-only locale resource (no functions or classes)"
+          ],
+          "summary": "This TypeScript module defines the Uyghur (ug) localization messages used by the application. It imports the Messages type from a sibling French locale file to ensure the exported messages object conforms to the expected structure, and then supplies the locale-specific strings for use by the i18n system.\n\nThe file does not declare classes or functions; its purpose is to hold a single, typed data object containing translations for the Uyghur locale. Consumers import this module to obtain Uyghur text for UI labels, help text, error messages, and other user-facing strings.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 338,
+        "tokens_output": 300
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:24:45Z",
+      "model": "gpt-5-mini",
+      "source_sha": "338a5ba2792396d5887b6f2c68fe4780d6f04b48"
+    },
+    "src/i18n/locales/uz.ts": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "structural",
+        "file_path": "src/i18n/locales/uz.ts",
+        "functions": [],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Import the Messages type from './fr' to ensure the Uzbek locale data conforms to the same message shape.",
+            "Provide an Uzbek-language set of messages that match the Messages type for use by the i18n system.",
+            "Be available as a module that can be imported where Uzbek translations are required by the application."
+          ],
+          "notable_patterns": [
+            "Uses a type-only import (import type) to bring in the Messages interface without importing runtime values."
+          ],
+          "summary": "This TypeScript module is a locale file for Uzbek translations used by the application's internationalization layer. It imports the Messages type from a sibling './fr' module to establish the expected shape of the translation data and is intended to provide Uzbek language message entries that conform to that type.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 338,
+        "tokens_output": 306
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:24:45Z",
+      "model": "gpt-5-mini",
+      "source_sha": "031d460556d8dc2de9726dec7e7b4666f2364a47"
+    },
+    "src/theme.ts": {
+      "description": {
+        "classes": [
+          {
+            "base_classes": [],
+            "is_abstract": false,
+            "is_dataclass": false,
+            "is_enum": false,
+            "is_protocol": true,
+            "is_pydantic_model": false,
+            "line_end": 14,
+            "line_start": 9,
+            "name": "Theme",
+            "qualified_name": "Theme",
+            "response": {
+              "purpose": "Represents a named theme configuration used by the application, uniquely identified by an id and carrying a human-readable name. It indicates whether the theme is a built-in option and encapsulates the palette or color settings via a Colors object.\n",
+              "responsibilities": [
+                "Provide a unique identifier (id) and human-friendly name for a theme.",
+                "Flag whether the theme is built into the application (builtin) or user-defined.",
+                "Contain all color-related settings through the colors property to be consumed by styling code.",
+                "Serve as a simple data holder that can be passed around to apply or persist visual appearance choices."
+              ],
+              "role_in_module": "As a core data interface in src/theme.ts, Theme defines the shape of theme objects used throughout the module for managing and applying visual styles. It standardizes how theme identity, origin, and color information are represented and exchanged."
+            }
+          }
+        ],
+        "extraction_quality": "structural",
+        "file_path": "src/theme.ts",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 122,
+            "line_start": 119,
+            "name": "hexToRgb",
+            "qualified_name": "hexToRgb",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Convert a hexadecimal color string into its RGB components. The function parses the provided hex color code and returns the corresponding red, green, and blue channel values as numbers.\n",
+              "returns_summary": null
+            },
+            "signature": "def hexToRgb(hex: string) -> [number, number, number]:"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 130,
+            "line_start": 124,
+            "name": "luminance",
+            "qualified_name": "luminance",
+            "response": {
+              "parameters_summary": "hex is a hexadecimal color string (e.g., \"#RRGGBB\" or possibly shorthand forms) that identifies the color whose luminance will be computed.",
+              "purpose": "Calculates the perceived luminance of a color specified by a hexadecimal color string. It converts the hex color to its RGB components and computes a single luminance number representing brightness.\n",
+              "returns_summary": "Returns a numeric luminance value (typically a normalized brightness measure for the provided color, e.g., on a scale where 0 is darkest and 1 is brightest)."
+            },
+            "signature": "def luminance(hex: string) -> number:"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 136,
+            "line_start": 133,
+            "name": "contrast",
+            "qualified_name": "contrast",
+            "response": {
+              "parameters_summary": "a and b are strings representing colors (for example hex or other CSS color formats) to be compared for contrast.",
+              "purpose": "Calculates the WCAG contrast ratio between two colors, returning a value on the 1 to 21 scale. The function is intended to help assess whether color combinations meet accessibility thresholds (for example, 4.5 is the recommended minimum for normal text).\n",
+              "returns_summary": "A number giving the computed contrast ratio between the two input colors according to the WCAG scale."
+            },
+            "signature": "def contrast(a: string, b: string) -> number:"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 149,
+            "line_start": 143,
+            "name": "applyTheme",
+            "qualified_name": "applyTheme",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Applies the provided Theme to the application or UI by updating the runtime styling and theme-related settings. It takes the supplied Theme object and maps its values to the relevant CSS variables, style tokens, or internal theme state so the new appearance takes effect immediately.\n",
+              "returns_summary": null
+            },
+            "signature": "def applyTheme(theme: Theme):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 163,
+            "line_start": 152,
+            "name": "parseTheme",
+            "qualified_name": "parseTheme",
+            "response": {
+              "parameters_summary": "raw is the untyped input to validate (for example the result of JSON.parse on a theme file); the function inspects this value to determine whether it conforms to the Theme shape.",
+              "purpose": "Validates an imported theme (typically parsed from a .json file) and converts it into a Theme object when valid. It checks the raw input structure and contents to ensure they meet the expected Theme shape and returns null if validation fails.\n",
+              "returns_summary": null
+            },
+            "signature": "def parseTheme(raw: unknown) -> Theme | null:"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 178,
+            "line_start": 167,
+            "name": "loadCustomThemes",
+            "qualified_name": "loadCustomThemes",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Loads and returns the set of custom themes available to the application. The function gathers or constructs Theme objects representing those custom themes and returns them as an array.\n",
+              "returns_summary": null
+            },
+            "signature": "def loadCustomThemes() -> Theme[]:"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 186,
+            "line_start": 180,
+            "name": "saveCustomThemes",
+            "qualified_name": "saveCustomThemes",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Saves an array of custom Theme objects so they are recorded for later use by the application. The function takes the provided Theme[] and persists or updates the application's stored custom themes.\n",
+              "returns_summary": null
+            },
+            "signature": "def saveCustomThemes(themes: Theme[]):"
+          }
+        ],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Define the Theme shape and a fixed set of color tokens used across the application.",
+            "Convert and analyse colors via hexToRgb and luminance and compute WCAG-style contrast with contrast.",
+            "Validate and parse imported theme JSON into the internal Theme shape using parseTheme.",
+            "Apply a Theme at runtime through applyTheme and persist user themes with loadCustomThemes and saveCustomThemes.",
+            "Provide builtin themes and constants (BUILTIN_THEMES, DEFAULT_THEME_ID, CONTRAST_PAIRS) to drive default behavior and accessibility checks."
+          ],
+          "notable_patterns": [
+            "Token-based color model: color palettes are represented as Records keyed by a fixed TOKENS tuple.",
+            "Separation of concerns: utilities for color conversion/contrast are distinct from parsing, application and persistence functions."
+          ],
+          "summary": "This module centralizes theme-related types, constants, validation, conversion and persistence utilities for the application. It defines a Theme interface and a fixed set of color token names (TOKENS) alongside builtin themes and a default theme id. The module provides low-level color utilities such as hexToRgb and luminance, and a contrast function that computes WCAG-style contrast ratios between token pairs. It also offers functions to apply a theme to runtime state, validate and parse imported JSON themes (parseTheme), and load/save custom themes from persistent storage (loadCustomThemes, saveCustomThemes).\n\nTogether these pieces enable a token-driven theming system: color tokens map to hex strings (Colors), builtin themes provide starting palettes, CONTRAST_PAIRS describes important token comparisons with target ratios, and the utility functions perform conversion, validation and IO so themes can be applied and persisted consistently.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 2061,
+        "tokens_output": 2159
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:25:02Z",
+      "model": "gpt-5-mini",
+      "source_sha": "8e92fdb8229344223aa4b4df0bd6fb0a77f7f394"
+    },
+    "src/updater.ts": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "structural",
+        "file_path": "src/updater.ts",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 57,
+            "line_start": 14,
+            "name": "startAutoUpdate",
+            "qualified_name": "startAutoUpdate",
+            "response": {
+              "parameters_summary": "isBusy is a callback that should return true when the system is currently busy; the updater will consult it to avoid performing updates while work is in progress.",
+              "purpose": "Starts an automatic update monitoring loop and provides a way to stop that monitoring. The function sets up internal scheduling and run logic (via nested functions schedule and run) to perform periodic checks while using the provided isBusy callback to decide whether to defer work.\n",
+              "returns_summary": null
+            },
+            "signature": "def startAutoUpdate(isBusy: () = > boolean) -> ():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 25,
+            "line_start": 21,
+            "name": "schedule",
+            "qualified_name": "schedule",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Schedules an action or update to occur after a delay specified in milliseconds. The function accepts a single numeric delay and initiates scheduling behavior based on that value.\n",
+              "returns_summary": "The signature does not specify a return value, so the return behavior is not indicated."
+            },
+            "signature": "def schedule(ms: number):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": true,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 50,
+            "line_start": 27,
+            "name": "run",
+            "qualified_name": "run",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Starts and orchestrates the updater process defined in src/updater.ts. It performs the asynchronous sequence of steps needed to check for, download, and apply updates (or otherwise coordinate update-related tasks) when invoked.\n",
+              "returns_summary": null
+            },
+            "signature": "async def run():"
+          }
+        ],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Provide a startAutoUpdate function that initiates automatic update monitoring.",
+            "Return a stop function from startAutoUpdate so callers can end the monitoring when needed.",
+            "Use the isDesktop import to adapt or gate update-related behavior based on the runtime environment."
+          ],
+          "notable_patterns": [
+            "Module-level function returns a function to stop or clean up work initiated by it",
+            "Environment detection via an isDesktop helper is used to influence behavior"
+          ],
+          "summary": "This module exposes a single exported function, startAutoUpdate, which begins automatic update monitoring and returns a function that can be called to stop that monitoring. The implementation imports an environment detection helper (isDesktop) from ./engines/desktop, indicating that the update monitoring behavior may differ depending on whether the code is running in a desktop environment. The file is focused on lifecycle control for an automatic update process rather than providing update logic itself.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 916,
+        "tokens_output": 1044
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:24:51Z",
+      "model": "gpt-5-mini",
+      "source_sha": "422cee97787e8593b5ee60cfabcce06f02e94e87"
+    },
+    "tests/run-web-tests.mjs": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "structural",
+        "file_path": "tests/run-web-tests.mjs",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": true,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 33,
+            "line_start": 22,
+            "name": "server",
+            "qualified_name": "server",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Async request handler function intended to act as an HTTP server endpoint in the test runner; it receives incoming requests and sends back appropriate responses as part of running web tests in tests/run-web-tests.mjs. It coordinates request processing and response generation for those tests.\n",
+              "returns_summary": null
+            },
+            "signature": "async def server(req, res):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 77,
+            "line_start": 74,
+            "name": "check",
+            "qualified_name": "check",
+            "response": {
+              "parameters_summary": "ok is the test condition (truthy for a passing test, falsy for a failing test). label is a short string that describes the test and is used in reporting the result.",
+              "purpose": "Evaluate a single test assertion and record or report its outcome. The function takes a condition and a descriptive label, then treats the condition as the pass/fail status for that test and handles reporting or bookkeeping accordingly.\n",
+              "returns_summary": null
+            },
+            "signature": "def check(ok, label):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 141,
+            "line_start": 131,
+            "name": "docs",
+            "qualified_name": "docs",
+            "response": {
+              "parameters_summary": "o is the sole parameter; its name does not indicate type or structure, so it is likely an options or data object provided to the docs function to control its behavior.",
+              "purpose": "docs is a function defined in tests/run-web-tests.mjs that accepts a single argument named o. Based on its name and location, it is intended to perform documentation-related or test-support operations using that argument, though the exact behavior is not specified by the extracted signature.\n",
+              "returns_summary": null
+            },
+            "signature": "def docs(o):"
+          }
+        ],
+        "language": "javascript",
+        "overview": {
+          "key_responsibilities": [
+            "Provide an async server function that creates and serves files over HTTP for tests to exercise.",
+            "Define a check function that automates UI interactions to validate core conversion, clearing, language selection, and settings workflows.",
+            "Define a docs function that automates documentation and legal-text flows, including opening license text and waiting for it to appear.",
+            "Use Node core APIs for reading files, inspecting filesystem state, and resolving paths to support the server and test flows."
+          ],
+          "notable_patterns": [
+            "implements async handlers (server is async)",
+            "uses Node core modules (http, fs/promises, path, url, module) for server and file operations",
+            "employs browser automation-style interactions (page.on, page.click, page.setInputFiles, page.fill, page.$eval, page.waitForSelector)"
+          ],
+          "summary": "This module implements the orchestration for running web-based tests against a local HTTP server and exercising a web application's UI flows. It exposes three top-level functions: an async server function that brings up an HTTP server and likely serves static files, a check function that drives a browser page through a set of interactions to validate application behavior, and a docs function that navigates documentation-related UI flows. The file uses Node core modules for HTTP serving, filesystem operations and path/url/module helpers to locate and read files required by the server and tests.\n\nThe test flows exercised by the module perform a number of browser-side interactions: listening for page errors, setting file input values, clicking controls for bulk conversion and clearing, selecting languages and themes, opening settings and legal dialogs, editing theme inputs including color pickers, saving theme changes, and expanding license text. These interactions indicate that the check and docs functions automate end-to-end UI scenarios against the server started by the server function while reading files from disk as needed.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 1194,
+        "tokens_output": 1472
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:24:54Z",
+      "model": "gpt-5-mini",
+      "source_sha": "e8ff92bfd920262be92da9a8f50dd1258d3dacb4"
+    },
+    "web-assets/embed.js": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "structural",
+        "file_path": "web-assets/embed.js",
+        "functions": [],
+        "language": "javascript",
+        "overview": {
+          "key_responsibilities": [
+            "Locate the current <script> element and determine Ara\u00e7 base URL from the script src.",
+            "Collect optional configuration from data attributes: data-lang, data-theme, and data-height.",
+            "Create an iframe that loads index.html with appropriate query parameters and visual attributes.",
+            "Insert the iframe into the DOM either into the selector given by data-target or directly after the script tag.",
+            "Listen for postMessage events from the embedded Ara\u00e7 origin and resize the iframe height based on messages with arac === 'height'."
+          ],
+          "notable_patterns": [
+            "Reads configuration from script dataset attributes to control runtime behavior",
+            "Constructs and inserts an iframe to embed an application",
+            "Uses postMessage handshake (origin and source checks) to receive layout information and resize the iframe"
+          ],
+          "summary": "This top-level script integrates the Ara\u00e7 web application into a host HTML page by creating and inserting an iframe that loads Ara\u00e7's index.html. It reads configuration from the <script> tag that includes it: data-target to choose the container element, data-lang and data-theme to build a query string for the iframe URL, and data-height to set a minimum iframe height (default 640). The created iframe is given attributes (title, lazy loading, clipboard permission) and inline styles including width, border radius, and an initial height equal to the configured minimum.\n\nThe script also establishes a message listener to accept postMessage events from the embedded Ara\u00e7 origin; when receiving a message object with arac === 'height' and a numeric value, it adjusts the iframe height to the greater of the configured minimum and the reported height, preventing scrollbars within the iframe. If data-target is not provided or does not match an element, the iframe is inserted immediately after the <script> element that loaded this file.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 1181,
+        "tokens_output": 392
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:24:45Z",
+      "model": "gpt-5-mini",
+      "source_sha": "b8aa414ea99bdc6a0794df77875ba986852a44ac"
     }
   },
   "schema_version": "1.0.0"
