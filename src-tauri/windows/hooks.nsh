@@ -3,14 +3,14 @@
 ; 1. Question « Voulez-vous aussi convertir des documents ? » ; si oui,
 ;    installation de LibreOffice (fourni dans l'installateur, rien à télécharger).
 ; 2. Langue choisie à l'installation transmise à Araç (fichier install-language).
-; 3. Version affichée « 0.1 » dans « Applications installées ».
+; 3. Version affichée « 0.1.1 » dans « Applications installées ».
 ;
 ; Le fichier libreoffice.nsh est créé par scripts/prepare-windows.ps1 ; sans lui,
 ; l'installateur est construit sans LibreOffice et ne pose pas la question.
 
 !define ARAC_DIR "${__FILEDIR__}"
 ; Version affichée : ne change que sur décision de l'auteur.
-!define ARAC_DISPLAY_VERSION "0.1"
+!define ARAC_DISPLAY_VERSION "0.1.1"
 !include /NONFATAL "${ARAC_DIR}\libreoffice.nsh"
 !ifndef ARAC_LO_SIZE_MB
     !define ARAC_LO_SIZE_MB "350"

@@ -6,7 +6,7 @@
 # scripts/install.template.sh : modifier le modèle, pas ce fichier.
 #
 # Utilisation :
-#   bash Arac_0.1_install.sh
+#   bash Arac_0.1.1_install.sh
 #   curl -L https://raw.githubusercontent.com/davidharputoglu/arac/main/install.sh | bash
 # Options (installation sans questions) :
 #   --lang fr|en|es|pt|it|tr|az|uz|kk|tk|ky|tt|ug
@@ -20,7 +20,7 @@
 set -euo pipefail
 
 REPO="davidharputoglu/arac"
-DEFAULT_VERSION="0.1"
+DEFAULT_VERSION="0.1.1"
 # 1 = le script cherche la dernière version publiée (fichier install.sh du dépôt).
 ARAC_LATEST=0
 if [ -n "${ARAC_VERSION:-}" ]; then
@@ -52,7 +52,7 @@ while [ $# -gt 0 ]; do
         -h|--help)
             printf '%s\n' \
                 "Araç — installateur Linux / Linux installer" \
-                "  bash Arac_0.1_install.sh [options]" \
+                "  bash Arac_0.1.1_install.sh [options]" \
                 "  curl -L https://raw.githubusercontent.com/davidharputoglu/arac/main/install.sh | bash -s -- [options]" \
                 "Options : --lang fr|en|es|pt|it|tr|az|uz|kk|tk|ky|tt|ug" \
                 "          --format deb|rpm|appimage|source  --dir DOSSIER (AppImage)" \

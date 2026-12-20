@@ -1,7 +1,7 @@
 {
   "name": "arac",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Araç — convertisseur universel de fichiers (bureau Windows/Linux et web)",
   "author": "David HARPUTOGLU",
   "license": "GPL-3.0-or-later",

@@ -1,0 +1,8 @@
+services:
+  arac:
+    build: .
+    image: arac-web:0.1.1
+    container_name: arac
+    restart: unless-stopped
+    ports:
+      - "8080:80"

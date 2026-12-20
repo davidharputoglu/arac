@@ -1,0 +1,15 @@
+node_modules
+dist
+dist-web
+out
+.git
+.github
+src-tauri
+tests
+branding
+docs
+scripts
+web-assets
+*.tsbuildinfo
+*.key
+src-tauri/.arac-updater.key

@@ -1,4 +1,4 @@
-Araç 0.1 — © 2026 David HARPUTOGLU — kasparof57@gmail.com
+Araç 0.1.1 — © 2026 David HARPUTOGLU — kasparof57@gmail.com
 GNU General Public License v3.0 or later
 
 ==== Français ====
