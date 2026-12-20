@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import {
-    CircleCheck, Download, File, FileArchive, FileAudio, FileImage, FileSpreadsheet, FileText, FileVideo,
+    CircleCheck, Download, Eye, File, FileArchive, FileAudio, FileImage, FileSpreadsheet, FileText, FileVideo,
     Folder, FolderOpen, LoaderCircle, Presentation, RotateCcw, Square, TriangleAlert, X,
 } from 'lucide-react'
+import { PreviewModal } from './PreviewModal'
 import { familyOf, label, type Group, type TargetOption } from '../formats/catalog'
 import type { Job } from '../hooks/useJobs'
 import { useI18n } from '../i18n'
@@ -90,6 +91,7 @@ interface RowProps {
 export function FileRow({ job, onTarget, onRemove, onCancel, onRetry, onReveal }: RowProps) {
     const { t, lang } = useI18n()
     const [showDetail, setShowDetail] = useState(false)
+    const [previewOpen, setPreviewOpen] = useState(false)
     const Icon = ICONS[familyOf(job.name, job.isDir)]
     const busy = job.status === 'running' || job.status === 'queued'
     const pct = job.progress?.percent
@@ -119,6 +121,9 @@ export function FileRow({ job, onTarget, onRemove, onCancel, onRetry, onReveal }
                 <div className="flex items-center gap-2 justify-end">
                     <span className="text-xs text-muted hidden md:inline">{t('convertTo')}</span>
                     <TargetSelect job={job} onChange={onTarget} disabled={busy} />
+                    <button onClick={() => setPreviewOpen(true)} title={t('preview')} aria-label={t('preview')} className={`${iconBtn} text-muted hover:text-accent hover:bg-accent/10`} data-testid="preview">
+                        <Eye size={18} />
+                    </button>
                     {job.status === 'running' || job.status === 'queued' ? (
                         <button onClick={onCancel} title={t('cancel')} aria-label={t('cancel')} className={`${iconBtn} text-muted hover:text-danger hover:bg-danger/10`}>
                             <Square size={18} />
@@ -166,6 +171,8 @@ export function FileRow({ job, onTarget, onRemove, onCancel, onRetry, onReveal }
                     ) : null}
                 </div>
             )}
+
+            <PreviewModal open={previewOpen} job={job} onClose={() => setPreviewOpen(false)} onReveal={onReveal} />
 
             {job.status === 'error' && job.error && (
                 <div className="mt-3 flex flex-wrap items-center gap-2 p-2.5 rounded-xl bg-danger/10 border border-danger/30 text-danger text-sm" data-testid="error" data-code={job.error.code}>

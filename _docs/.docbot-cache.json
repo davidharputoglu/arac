@@ -1,0 +1,2536 @@
+{
+  "entries": {
+    "install.sh": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "raw_source",
+        "file_path": "install.sh",
+        "functions": [],
+        "language": "Shell",
+        "overview": {
+          "key_responsibilities": [
+            "Decide which Ara\u00e7 release version to install by checking ARAC_VERSION or resolving the GitHub releases/latest URL and extracting the tag.",
+            "Prepare base download URL and script runtime context, including determining the script directory and enabling strict shell error handling.",
+            "Parse command-line options (--lang, --format, --dir, --docs, --accept, -h/--help) to control language, install format, AppImage destination, documentation conversion, and license acceptance.",
+            "Provide localized user-interface strings through a load_strings function to support multiple languages and present prompts, status messages, and license/legal text.",
+            "Detect available download utilities (curl or wget), handle help output, and report errors for unknown options or missing tools."
+          ],
+          "notable_patterns": [
+            "Uses strict Bash safety flags: set -euo pipefail",
+            "Parses CLI arguments with a while/case loop and supports long options and --help",
+            "Implements localization by loading language-specific strings in a load_strings function",
+            "Resolves latest release by following GitHub releases/latest redirect and extracting version from tag",
+            "Detects presence of external downloaders (curl, wget) and falls back to local artifacts if present"
+          ],
+          "summary": "This Bash script is an interactive installer for the Ara\u00e7 application on Linux. It determines which version to install (reading ARAC_VERSION if set or probing the GitHub releases/latest redirect), constructs download URLs, and parses command-line options for language, package format (.deb, .rpm, AppImage, or source), installation directory for AppImage, documentation conversion support, and automatic acceptance of the license. The script uses strict shell options (set -euo pipefail), locates its own directory, and contains localized user-facing text via a load_strings function that supplies strings for multiple languages (French and English shown in the excerpt). It also includes logic to detect available download tools (curl or wget), to present license and installation choices, and to fall back to local artifact files if present alongside the script.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 2412,
+        "tokens_output": 503
+      },
+      "extraction_quality": "raw_source",
+      "generated_at": "2026-12-20T12:23:37Z",
+      "model": "gpt-5-mini",
+      "source_sha": "8a04ee064ccc5724aeb313f077f43510e57dd246"
+    },
+    "scripts/ci-build-linux.sh": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "regex_fallback",
+        "file_path": "scripts/ci-build-linux.sh",
+        "functions": [],
+        "language": "Shell",
+        "overview": {
+          "key_responsibilities": [
+            "Serve as the CI build script for Linux platform builds within the repository.",
+            "Define and expose the APPIMAGE_EXTRACT_AND_RUN constant set to 1 to control AppImage extraction-and-run behavior during the build.",
+            "Be executed in CI environments to orchestrate the sequence of commands that produce Linux build artifacts."
+          ],
+          "notable_patterns": [
+            "Shell script used as a CI/build orchestration entrypoint",
+            "Uses a module-level constant to control platform-specific behavior (APPIMAGE_EXTRACT_AND_RUN)"
+          ],
+          "summary": "This file is a shell script used in the project's continuous integration pipeline to perform Linux build tasks. It is organized as a script (scripts/ci-build-linux.sh) and exposes a module-level constant, APPIMAGE_EXTRACT_AND_RUN, which is set to 1 and indicates behavior related to AppImage extraction and execution during the CI build. The script is intended to be executed in a Linux CI environment and configures or coordinates build steps accordingly.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 330,
+        "tokens_output": 351
+      },
+      "extraction_quality": "regex_fallback",
+      "generated_at": "2026-12-20T12:23:36Z",
+      "model": "gpt-5-mini",
+      "source_sha": "3d9dd847ee5215376aee8a7eb89843025e0cea8d"
+    },
+    "scripts/generate-latest-json.mjs": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "structural",
+        "file_path": "scripts/generate-latest-json.mjs",
+        "functions": [],
+        "language": "javascript",
+        "overview": {
+          "key_responsibilities": [
+            "Import Node.js core filesystem functions (existsSync, readFileSync, writeFileSync) for synchronous file checks, reads, and writes.",
+            "Import path joining functionality (join) to construct file system paths robustly.",
+            "Log a summary message that includes the current version and the count of platforms, formatted as: `latest.json : version ${version}, ${Object.keys(platforms).length} plateforme(s)`.",
+            "Coordinate generation or updating of a latest.json file by using the imported filesystem and path utilities (reading existing data and writing output)."
+          ],
+          "notable_patterns": [
+            "Uses Node.js core modules with the explicit 'node:' specifier for fs and path",
+            "Performs synchronous filesystem operations (existsSync, readFileSync, writeFileSync)",
+            "Emits a module-level informational log on load that summarizes version and platform count"
+          ],
+          "summary": "This module is a small Node.js script that works with the filesystem and paths to produce or update a latest.json artifact. At module load it imports core Node APIs for file I/O (existsSync, readFileSync, writeFileSync) and path manipulation (join) and emits a status line to the console indicating the version and the number of platforms processed: `latest.json : version ${version}, ${Object.keys(platforms).length} plateforme(s)`. The script therefore coordinates reading and writing JSON files on disk and reports a concise summary of what it has produced or would produce.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 406,
+        "tokens_output": 388
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:23:36Z",
+      "model": "gpt-5-mini",
+      "source_sha": "12a5e5ebb90dff0db10650741abc3436da223790"
+    },
+    "scripts/install.sh": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "raw_source",
+        "file_path": "scripts/install.sh",
+        "functions": [],
+        "language": "Shell",
+        "overview": {
+          "key_responsibilities": [
+            "Parse command-line options (--lang, --format, --dir, --docs, --accept, -h/--help) and populate corresponding variables used during installation.",
+            "Determine the Ara\u00e7 version to install, either from ARAC_VERSION, a configured default, or by querying GitHub releases when ARAC_LATEST is enabled, and construct BASE_URL for release artifacts.",
+            "Provide localized user-visible text and messages via the load_strings function, covering prompts, installation flow, legal notices and error messages in multiple languages.",
+            "Configure strict shell behavior (set -euo pipefail) and compute SCRIPT_DIR for locating files adjacent to the installer script.",
+            "Support both curl and wget for remote checks and downloads, and present a help summary when requested."
+          ],
+          "notable_patterns": [
+            "POSIX/Bash installer script using set -euo pipefail for strict error handling",
+            "Command-line argument parsing implemented with a while/case loop",
+            "Localization via a load_strings function that selects message sets by language code",
+            "Version resolution by environment variable override or GitHub releases inspection (curl/wget to detect latest)",
+            "Construction of a BASE_URL from repository, version and optional ARAC_BASE_URL override"
+          ],
+          "summary": "This shell script is the Linux installer for the Ara\u00e7 application. It configures installation parameters, resolves a target release version (with support for an explicit ARAC_VERSION or a mechanism to detect the latest GitHub release), and builds download URLs for release artifacts. The script processes command-line options (language, package format, AppImage directory, documentation conversion, and license acceptance), prints usage help, and provides a localized set of user-facing strings through a load_strings function to present prompts, status messages and legal text in multiple languages. It also prepares environment values such as the repository, version defaults, BASE_URL and the script directory.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 2413,
+        "tokens_output": 471
+      },
+      "extraction_quality": "raw_source",
+      "generated_at": "2026-12-20T12:23:39Z",
+      "model": "gpt-5-mini",
+      "source_sha": "46de794487f30febf673d3a3a6a3b00380f76a56"
+    },
+    "scripts/install.template.sh": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "raw_source",
+        "file_path": "scripts/install.template.sh",
+        "functions": [],
+        "language": "Shell",
+        "overview": {
+          "key_responsibilities": [
+            "Parse command-line options (--lang, --format, --dir, --docs, --accept) and provide a help message.",
+            "Determine the release version (ARAC_VERSION) either from environment, embedded default, or by discovering the latest GitHub release URL.",
+            "Detect host architecture and distribution family (debian, rpm, arch, other) by reading uname and /etc/os-release.",
+            "Load translated interface strings for the selected language and present interactive menus for language selection, license acceptance, and installation format.",
+            "Construct the expected artifact filename for the chosen format and architecture and prepare to download or use a local package for installation (SUDO handling for privilege escalation)."
+          ],
+          "notable_patterns": [
+            "POSIX/Bash scripting with strict mode (set -euo pipefail)",
+            "Interactive, menu-driven CLI with helper functions (ask, menu, t, bold, info, fail)",
+            "Localization support via external string loader and keyed translations",
+            "Runtime detection of environment (architecture, distribution) and construction of download URLs for GitHub releases",
+            "Support for both interactive and non-interactive (scripted) installation via options and environment variables"
+          ],
+          "summary": "This file is a POSIX/Bash installation script for the Ara\u00e7 application that guides users through selecting language, target system and installation format, accepts license terms, and retrieves and installs the appropriate release artifact. It determines the release version to use (allowing an environment override or automatic latest-release detection), detects the host OS family and CPU architecture, and provides interactive menus and localized text to drive the installation flow. The script supports non-interactive invocation through command-line options for language, package format, target directory, documentation inclusion, and license acceptance.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 2958,
+        "tokens_output": 443
+      },
+      "extraction_quality": "raw_source",
+      "generated_at": "2026-12-20T12:23:37Z",
+      "model": "gpt-5-mini",
+      "source_sha": "6fc301534f07dafb126d3e1bf563297a4521e960"
+    },
+    "src-tauri/src/lib.rs": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "regex_fallback",
+        "file_path": "src-tauri/src/lib.rs",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 34,
+            "line_start": 32,
+            "name": "stage",
+            "qualified_name": "stage",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Updates or reports the current processing stage and its completion percentage. It is intended to convey progress information (stage name and percent complete) for a running operation.\n",
+              "returns_summary": null
+            },
+            "signature": "def stage(stage, percent):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 70,
+            "line_start": 58,
+            "name": "from",
+            "qualified_name": "from",
+            "response": {
+              "parameters_summary": "e is the input value used to perform the conversion or to initialize the resulting value; its exact expected type or shape is determined by the surrounding context.",
+              "purpose": "Creates or converts a value from the provided input e. This function acts as a constructor or conversion helper that builds the target type or representation using the given argument.\n",
+              "returns_summary": "Returns the newly created or converted value corresponding to the target type constructed from e."
+            },
+            "signature": "def from(e):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 120,
+            "line_start": 104,
+            "name": "dir_size",
+            "qualified_name": "dir_size",
+            "response": {
+              "parameters_summary": "p is the path to the directory whose size will be computed; budget is a limit or allowance (e.g., in bytes or operation count) used to bound the traversal or computation.",
+              "purpose": "Computes the size of a directory tree starting at the given path, using a budget to limit or short-circuit the amount of work. It evaluates the total storage used by the directory contents while respecting the provided budget constraint.\n",
+              "returns_summary": "Returns the computed size of the directory (typically as a numeric byte count) or a result that indicates the size up to the applied budget/limit."
+            },
+            "signature": "def dir_size(p, budget):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 135,
+            "line_start": 124,
+            "name": "inspect_paths",
+            "qualified_name": "inspect_paths",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Takes one or more path values provided via the paths parameter and performs an inspection of those paths, producing information about them (for example their presence or properties). It is intended to examine the supplied filesystem path(s) and collect relevant inspection results.\n",
+              "returns_summary": null
+            },
+            "signature": "def inspect_paths(paths):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 162,
+            "line_start": 157,
+            "name": "output_dir_for",
+            "qualified_name": "output_dir_for",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Compute or determine the output directory to use for a given input, taking into account an explicit output_dir if provided. It decides the appropriate filesystem directory where output related to the input should be placed.\n",
+              "returns_summary": "Returns the computed output directory path to be used for writing the output related to the input."
+            },
+            "signature": "def output_dir_for(input, output_dir):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 171,
+            "line_start": 164,
+            "name": "stem_for",
+            "qualified_name": "stem_for",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "stem_for is a function that operates on the provided input value and produces a stem-related result for it. The exact processing behavior is determined by the implementation in src-tauri/src/lib.rs.\n",
+              "returns_summary": null
+            },
+            "signature": "def stem_for(input):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 217,
+            "line_start": 173,
+            "name": "run_conversion",
+            "qualified_name": "run_conversion",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Starts and executes a conversion process when called. The function likely orchestrates the steps required to convert data or files within the Tauri application's backend (src-tauri/src/lib.rs), initiating and running the conversion workflow.\n",
+              "returns_summary": null
+            },
+            "signature": "def run_conversion():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 224,
+            "line_start": 219,
+            "name": "profile_dir",
+            "qualified_name": "profile_dir",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Retrieve the profile directory associated with the given application. The function obtains the path or location on disk where the application's profile data should be stored or read from.\n",
+              "returns_summary": null
+            },
+            "signature": "def profile_dir(app):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 254,
+            "line_start": 250,
+            "name": "cancel",
+            "qualified_name": "cancel",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Cancels a job identified by job_id from the provided jobs collection. It triggers the cancellation logic for that job and updates the jobs registry or job state accordingly so the job stops running or is marked cancelled.\n",
+              "returns_summary": null
+            },
+            "signature": "def cancel(jobs, Jobs>, job_id):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 261,
+            "line_start": 259,
+            "name": "read_file",
+            "qualified_name": "read_file",
+            "response": {
+              "parameters_summary": "path is the filesystem path to the file to be read (typically a string).",
+              "purpose": "Reads the contents of a file located at the given path and returns those contents to the caller. It performs the file I/O needed to open and read the specified file.\n",
+              "returns_summary": "Returns the contents of the specified file (as the function's return type representing file data)."
+            },
+            "signature": "def read_file(path):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 266,
+            "line_start": 263,
+            "name": "header",
+            "qualified_name": "header",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Retrieve the HTTP header with the given name from the provided request. It looks up a header entry on the request identified by the name argument and returns the corresponding header value.\n",
+              "returns_summary": "Returns the header value associated with name from req, or a sentinel (such as None) if the header is not present."
+            },
+            "signature": "def header(req, name):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 285,
+            "line_start": 268,
+            "name": "percent_decode",
+            "qualified_name": "percent_decode",
+            "response": {
+              "parameters_summary": "s is the input string that may contain percent-encoded sequences (e.g., \"%20\" for space).",
+              "purpose": "Decode a percent-encoded string (URL-style %HH sequences) back into its original form. It reverses percent-encoding by translating % followed by two hexadecimal digits into the corresponding byte/character.\n",
+              "returns_summary": "Returns the decoded string with percent-encoded sequences replaced by their corresponding characters."
+            },
+            "signature": "def percent_decode(s):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 310,
+            "line_start": 290,
+            "name": "save_output",
+            "qualified_name": "save_output",
+            "response": {
+              "parameters_summary": "request: an object carrying the output data and any metadata or instructions needed for saving (for example, the content to save, destination path, or format).",
+              "purpose": "Saves output data provided in a request object to persistent storage or a file. The function takes a request containing the information to be saved and performs the necessary write operations to persist that output.\n",
+              "returns_summary": null
+            },
+            "signature": "def save_output(request):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 320,
+            "line_start": 314,
+            "name": "default_output_dir",
+            "qualified_name": "default_output_dir",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Determine and provide the default output directory for the given application. It computes the standard location where the application should write output files by default.\n",
+              "returns_summary": null
+            },
+            "signature": "def default_output_dir(app):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 358,
+            "line_start": 324,
+            "name": "reveal",
+            "qualified_name": "reveal",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Reveals the item identified by the given path to the user, typically by opening or highlighting that location in the operating system's file manager or explorer.\n",
+              "returns_summary": null
+            },
+            "signature": "def reveal(path):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 377,
+            "line_start": 362,
+            "name": "open_url",
+            "qualified_name": "open_url",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Opens the provided URL using the system's default handler (for example, a web browser) so the user can view the resource pointed to by the URL.\n",
+              "returns_summary": null
+            },
+            "signature": "def open_url(url):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 397,
+            "line_start": 382,
+            "name": "initial_language",
+            "qualified_name": "initial_language",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Determine and return the application's initial language/locale based on the provided application context. It establishes which language the application should start with when launched.\n",
+              "returns_summary": null
+            },
+            "signature": "def initial_language(app):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 425,
+            "line_start": 399,
+            "name": "run",
+            "qualified_name": "run",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Starts and runs the library's main execution; it kicks off the application runtime and event loop for the surrounding module. It is the entry point used to begin the library's operations.\n",
+              "returns_summary": null
+            },
+            "signature": "def run():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 439,
+            "line_start": 435,
+            "name": "decode",
+            "qualified_name": "decode",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Performs a decoding operation; the function implements logic to convert some encoded input into a decoded form. The exact encoding/decoding details and side effects are implementation-specific and not provided in the extracted signature.\n",
+              "returns_summary": null
+            },
+            "signature": "def decode():"
+          }
+        ],
+        "language": "Rust",
+        "overview": {
+          "key_responsibilities": [
+            "Provide filesystem and path utilities such as dir_size, output_dir_for, stem_for, default_output_dir, and profile_dir.",
+            "Handle file IO operations including read_file, save_output, and reveal operations for files and URLs via reveal and open_url.",
+            "Perform data transformations and decoding with functions like percent_decode and decode, and produce headers for IPC with header.",
+            "Orchestrate long-running or cancellable processing via run_conversion, run, and cancel, interfacing with Tauri IPC types and process control.",
+            "Inspect given paths and prepare inspection results for the application using inspect_paths and stage/from helpers."
+          ],
+          "notable_patterns": [
+            "Integration with Tauri IPC (tauri::ipc::{Channel, InvokeBody, Request, Response}) for inter-process communication",
+            "Use of serde::{Deserialize, Serialize} indicating structured data serialization/deserialization",
+            "Concurrency primitives via std::sync::{Arc, Mutex} for shared state management",
+            "Extensive filesystem and path handling using std::path::{Path, PathBuf}",
+            "Windows-specific process extensions imported from std::os::windows::process::CommandExt"
+          ],
+          "summary": "This Rust source file implements a collection of top-level functions that together manage file inspection, conversion, and inter-process interactions for a Tauri application. It exposes utilities to compute directory sizes, determine output directories and filenames, read and save files, decode percent-encoded data, and open or reveal files and URLs. Several functions relate to running and canceling conversion or processing operations (run_conversion, run, cancel), and to preparing and returning structured data for IPC (header, inspect_paths, profile_dir). The module integrates with Tauri IPC types and application state, and uses platform-specific process extensions on Windows where needed.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 3861,
+        "tokens_output": 4327
+      },
+      "extraction_quality": "regex_fallback",
+      "generated_at": "2026-12-20T12:24:15Z",
+      "model": "gpt-5-mini",
+      "source_sha": "d206a8a70f7c618d2d80e175a7ee626b276a382c"
+    },
+    "src/App.tsx": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "structural",
+        "file_path": "src/App.tsx",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 29,
+            "line_start": 27,
+            "name": "Logo",
+            "qualified_name": "Logo",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Logo is a React functional component defined in src/App.tsx that renders the application's logo UI. It encapsulates the visual/logo markup used in the app's interface.\n",
+              "returns_summary": "Returns a JSX element representing the logo component to be rendered in the React UI."
+            },
+            "signature": "def Logo():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 334,
+            "line_start": 31,
+            "name": "App",
+            "qualified_name": "App",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "App is the top-level React component for the application that initializes with given settings and wires up the main UI behavior. It defines and exposes several nested handler functions (themes, saveCustom, addNativePaths, stop, send, pickOutput, downloadAll, busy) used to manage themes, save custom settings, add native paths, control long-running operations, send messages, choose output targets, download data, and indicate busy state.\n",
+              "returns_summary": "Returns the rendered React component (JSX) representing the application UI."
+            },
+            "signature": "def App({ initialSettings }: { initialSettings: Settings }):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 53,
+            "line_start": 43,
+            "name": "themes",
+            "qualified_name": "themes",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Defines theme-related logic inside src/App.tsx. It contains a nested helper function named activeTheme, implying it groups functionality for determining or managing the currently active theme.\n",
+              "returns_summary": null
+            },
+            "signature": "def themes():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 53,
+            "line_start": 44,
+            "name": "activeTheme",
+            "qualified_name": "activeTheme",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Determines or applies the active theme based on the provided argument and exposes an internal update function to change or reapply the theme. The nested update function is available to modify the active theme state or side effects after the initial application.\n",
+              "returns_summary": null
+            },
+            "signature": "def activeTheme(th):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 53,
+            "line_start": 47,
+            "name": "update",
+            "qualified_name": "update",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Applies a partial update to the application's settings by taking a patch object and merging or applying those fields to the existing Settings. This function is intended to modify the current settings state based on the provided partial Settings object.\n",
+              "returns_summary": "No explicit return type is shown in the signature; the function likely performs the update as a side effect and returns void/undefined."
+            },
+            "signature": "def update(patch: Partial<Settings>):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 63,
+            "line_start": 60,
+            "name": "saveCustom",
+            "qualified_name": "saveCustom",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Saves a collection of custom Theme objects, likely persisting or updating the provided list of themes under a \"custom\" category. The function accepts an array of Theme items and performs the save operation for that set.\n",
+              "returns_summary": null
+            },
+            "signature": "def saveCustom(list: Theme[]):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": true,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 81,
+            "line_start": 79,
+            "name": "addNativePaths",
+            "qualified_name": "addNativePaths",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Adds the given native filesystem paths to the application's internal list or configuration so they can be used by native integrations. This is an asynchronous operation, so it may perform I/O or update persistent state before completing.\n",
+              "returns_summary": null
+            },
+            "signature": "async def addNativePaths(paths: string[]):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 112,
+            "line_start": 109,
+            "name": "stop",
+            "qualified_name": "stop",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Handles a drag event named e and stops the drag action. It is intended to halt the default drag behavior and/or propagation when a drag event occurs.\n",
+              "returns_summary": null
+            },
+            "signature": "def stop(e: DragEvent):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 118,
+            "line_start": 118,
+            "name": "send",
+            "qualified_name": "send",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Initiates the component's send action; when called, it performs the send operation implemented in the app (for example dispatching or submitting data).\n",
+              "returns_summary": null
+            },
+            "signature": "def send():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": true,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 128,
+            "line_start": 125,
+            "name": "pickOutput",
+            "qualified_name": "pickOutput",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Asynchronously performs the action of choosing or selecting an output. It encapsulates the logic required to present available outputs and apply the user's selection within the application.\n",
+              "returns_summary": "Returns a Promise that resolves when the output selection operation has completed."
+            },
+            "signature": "async def pickOutput():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": true,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 152,
+            "line_start": 130,
+            "name": "downloadAll",
+            "qualified_name": "downloadAll",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Initiates and coordinates downloading of all required resources/items in the application. It performs the full download process and uses a nested helper (done) to finalize or clean up once downloads complete.\n",
+              "returns_summary": "Returns a Promise that resolves when the download operation (including finalization by done) has completed."
+            },
+            "signature": "async def downloadAll():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 149,
+            "line_start": 131,
+            "name": "done",
+            "qualified_name": "done",
+            "response": {
+              "parameters_summary": "j is the sole parameter supplied to the function; its expected shape, type, and semantics are not specified in the extracted signature, so it should be whatever value the caller provides for the completion-handling logic.",
+              "purpose": "done is a function defined in src/App.tsx that performs an operation using the single argument j. The specific effect is not described in the extracted signature, but it is intended to mark or handle completion-related behavior suggested by the name.\n",
+              "returns_summary": "The return value is not specified by the extracted signature; the function may return a result or be used for its side effects depending on its implementation."
+            },
+            "signature": "def done(j):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 167,
+            "line_start": 154,
+            "name": "busy",
+            "qualified_name": "busy",
+            "response": {
+              "parameters_summary": "j is the primary input value passed to busy; it is the item that busy will operate on, validate, or convert via the nested convertible helper.",
+              "purpose": "Performs an operation on the provided input j and contains a nested helper function named convertible that encapsulates conversion or validation logic used by busy. The function coordinates using that helper to produce its final result.\n",
+              "returns_summary": "Returns the processed result derived from j, typically after applying the convertible helper's conversion or validation logic."
+            },
+            "signature": "def busy(j):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 167,
+            "line_start": 160,
+            "name": "convertible",
+            "qualified_name": "convertible",
+            "response": {
+              "parameters_summary": "j is the sole input to convertible; its name does not reveal its expected structure or type, so it should be provided in the form the surrounding code expects (e.g., an object, value, or data structure relevant to conversion).",
+              "purpose": "convertible is a function defined in src/App.tsx that accepts a single argument and contains a nested helper function named finished. It encapsulates some processing or conversion logic involving the input j and may use the nested finished function as part of that workflow.\n",
+              "returns_summary": "The function returns the result of its internal computation or conversion; the exact return type and shape depend on the implementation details not provided here."
+            },
+            "signature": "def convertible(j):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 167,
+            "line_start": 161,
+            "name": "finished",
+            "qualified_name": "finished",
+            "response": {
+              "parameters_summary": "j represents the operation or job being finalized (for example, an object or identifier whose completion requires cleanup and blob finalization).",
+              "purpose": "The finished function performs cleanup or finalization for a given operation represented by the parameter j, and includes a nested helper doneBlobs to handle completion of blob-related work. It coordinates final steps needed when that operation is complete, likely invoking doneBlobs to finalize any blob processing tied to j.\n",
+              "returns_summary": null
+            },
+            "signature": "def finished(j):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 167,
+            "line_start": 162,
+            "name": "doneBlobs",
+            "qualified_name": "doneBlobs",
+            "response": {
+              "parameters_summary": "j is the input that identifies which blobs to finalize; it likely contains job/result data or metadata needed to complete the blob processing operation.",
+              "purpose": "Marks or finalizes one or more blob processing tasks using the provided argument. The function likely performs cleanup or state updates to indicate those blobs are done.\n",
+              "returns_summary": null
+            },
+            "signature": "def doneBlobs(j):"
+          }
+        ],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Render the main application UI including file dropzone, file list items, language selector, and control icons.",
+            "Coordinate application state and side effects for file processing and job management using React hooks and the useJobs hook.",
+            "Manage the visibility and behavior of Help, Settings, and Legal modal dialogs.",
+            "Provide a small Logo component and include author/credit information for display within the application.",
+            "Integrate with the desktop engine module for platform-specific functionality and expose actions like download, delete, and settings through UI controls."
+          ],
+          "notable_patterns": [
+            "Composes the UI from many small, focused React components (Dropzone, FileRow, various Modals, LanguageSelect).",
+            "Extensive use of React hooks (useState, useEffect, useRef, useCallback, useMemo) for state and lifecycle management.",
+            "Uses a custom hook (useJobs) to encapsulate job-related state and behavior.",
+            "Imports and uses an external desktop engine module for platform-specific operations.",
+            "Uses an icon library (lucide-react) for consistent iconography throughout the UI."
+          ],
+          "summary": "This file defines the main React application component and a small Logo component used within the app UI. The App component composes a set of UI building blocks \u2014 including a Dropzone for file input, FileRow for per-file display, various modal dialogs (HelpModal, SettingsModal, LegalModal), and a LanguageSelect \u2014 and coordinates their state and behavior using React hooks (useState, useEffect, useRef, useCallback, useMemo). It also integrates application-specific logic via a custom useJobs hook and imports a desktop engine module for platform-specific work. A set of lucide-react icons and credit metadata (AUTHOR, AUTHOR_EMAIL, ExternalLink) are included for branding and UX affordances.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 3338,
+        "tokens_output": 4118
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:24:16Z",
+      "model": "gpt-5-mini",
+      "source_sha": "ea1fbc2473391d4cae3d5671c39698584092acfb"
+    },
+    "src/components/FileRow.tsx": {
+      "description": {
+        "classes": [
+          {
+            "base_classes": [],
+            "is_abstract": false,
+            "is_dataclass": false,
+            "is_enum": false,
+            "is_protocol": true,
+            "is_pydantic_model": false,
+            "line_end": 89,
+            "line_start": 82,
+            "name": "RowProps",
+            "qualified_name": "RowProps",
+            "response": {
+              "purpose": "RowProps defines the shape of the props passed to a file row component. It provides the data for a single job and a set of callback hooks for user interactions related to that job.\n",
+              "responsibilities": [
+                "Provide the Job object representing the row's underlying data and state.",
+                "Expose an onTarget callback to handle selection or targeting actions using a string identifier.",
+                "Expose an onRemove callback to initiate removal of the job or row.",
+                "Expose onCancel and onRetry callbacks to allow cancelling or retrying the job's operation.",
+                "Expose an onReveal callback to surface or open a filesystem path associated with the job."
+              ],
+              "role_in_module": "Within src/components/FileRow.tsx, RowProps serves as the typed contract for the component's inputs, ensuring the file row receives the job data and the required interaction handlers. It centralizes the callbacks and data needed for rendering and responding to user actions on a single file/job row."
+            }
+          }
+        ],
+        "extraction_quality": "structural",
+        "file_path": "src/components/FileRow.tsx",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 26,
+            "line_start": 15,
+            "name": "formatSize",
+            "qualified_name": "formatSize",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Convert a file size given in bytes into a human-readable string formatted for the specified interface language (for example \"1,2 Mo\" in French or \"1.2 MB\" in English). It produces a localized size representation with appropriate unit and number formatting.\n",
+              "returns_summary": null
+            },
+            "signature": "def formatSize(bytes: number, lang: string) -> string:"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 80,
+            "line_start": 53,
+            "name": "TargetSelect",
+            "qualified_name": "TargetSelect",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "TargetSelect is a React component that presents a target selection control for a given job and notifies the caller when the selected target changes. It accepts the job to base its options on, a callback to report selection changes, and a flag to disable user interaction.\n",
+              "returns_summary": "Returns a React element (JSX) that renders the target selection UI for the provided job."
+            },
+            "signature": "def TargetSelect({ job, onChange, disabled }: { job: Job; onChange: (t: string) => void; disabled: boolean }):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 196,
+            "line_start": 91,
+            "name": "FileRow",
+            "qualified_name": "FileRow",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "FileRow is a React component that renders a single row representing a file-related job (the provided job prop) and exposes UI controls that invoke the provided callback handlers (onTarget, onRemove, onCancel, onRetry, onReveal) for user actions related to that job. It ties the job data to interactive actions so the parent can respond to targeting, removal, cancellation, retrying, or revealing the file.\n",
+              "returns_summary": null
+            },
+            "signature": "def FileRow({ job, onTarget, onRemove, onCancel, onRetry, onReveal }: RowProps):"
+          }
+        ],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Define RowProps, the props interface used by the FileRow component to type its input.",
+            "Provide formatSize to convert raw byte counts into localized, human-readable size strings.",
+            "Render a TargetSelect component that exposes available TargetOption choices to the user, likely via the Select component.",
+            "Render the FileRow component that ties together file preview (PreviewModal), target selection, and i18n-aware labels and error mapping (ERROR_KEYS)."
+          ],
+          "notable_patterns": [
+            "Uses React hooks (useState) for local component state management.",
+            "Integrates with an i18n system via useI18n and MessageKey-typed mappings.",
+            "Composes UI from smaller components (PreviewModal, Select) and types imported from shared formats and hooks.",
+            "Exports a small set of focused module-level functions/components alongside a constant mapping for error localization."
+          ],
+          "summary": "This file defines a React component and related helpers for rendering a file row in a UI that supports file previews, target selection, and localized size formatting. It exports a FileRow component for the per-file UI, a TargetSelect subcomponent for choosing a destination or target option, and a formatSize utility that produces a human-readable file size string in the current UI language. The file surface also includes a RowProps interface describing the props used by the row component and an ERROR_KEYS constant that maps internal error identifiers to i18n message keys.\n\nThe components integrate with local i18n utilities and application types: they consume localization via useI18n, reference catalog types such as Group and TargetOption, and accept job or stage-related types (Job, Stage) for context. The FileRow component can open a PreviewModal and uses a Select component for target selection, while TargetSelect encapsulates the selection UI. The formatSize helper centralizes size formatting according to the user locale.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 1415,
+        "tokens_output": 1364
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:23:52Z",
+      "model": "gpt-5-mini",
+      "source_sha": "c60a2fe953002205c719fcae452c33cf97f816f9"
+    },
+    "src/components/Flag.tsx": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "structural",
+        "file_path": "src/components/Flag.tsx",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 9,
+            "line_start": 7,
+            "name": "Svg",
+            "qualified_name": "Svg",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Renders an SVG wrapper component that passes through any child nodes and applies an optional CSS class. It is a small utility component used to encapsulate SVG content inside the Flag component file.\n",
+              "returns_summary": "Returns a React element (an <svg>-based wrapper) containing the provided children with the optional className applied."
+            },
+            "signature": "def Svg({ children, className }: { children: React.ReactNode; className?: string }):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 20,
+            "line_start": 12,
+            "name": "star",
+            "qualified_name": "star",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Draws or generates a small five-pointed star centered at the coordinates (cx, cy) with radius r.\n",
+              "returns_summary": "Returns a value representing that star (e.g., a drawing primitive or JSX element) corresponding to the generated 5-pointed star."
+            },
+            "signature": "def star(cx: number, cy: number, r: number):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 120,
+            "line_start": 113,
+            "name": "Flag",
+            "qualified_name": "Flag",
+            "response": {
+              "parameters_summary": "code is a LanguageCode that selects which flag to render; className is an optional string of CSS classes (defaults to 'h-3.5 w-5') used to control the rendered flag's size and styling.",
+              "purpose": "Renders a flag icon for a given language code, applying optional CSS classes for sizing/styling. It takes a language identifier and produces the appropriate flag representation in the UI.\n",
+              "returns_summary": "Returns a React element (JSX) representing the requested flag icon with the provided CSS classes applied."
+            },
+            "signature": "def Flag({ code, className = 'h-3.5 w-5' }: { code: LanguageCode; className?: string }):"
+          }
+        ],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Provide a reusable Svg helper function for composing SVG elements.",
+            "Generate a five-point star SVG path via the star function (Petite \u00e9toile \u00e0 5 branches).",
+            "Expose a Flag function that composes SVG components into a flag graphic.",
+            "Reference the LanguageCode type to keep flag-related code tied to supported language identifiers."
+          ],
+          "notable_patterns": [
+            "Defines module-level functions for SVG construction (Svg, star, Flag).",
+            "Imports a local i18n type (LanguageCode) for typing/compatibility with language identifiers.",
+            "Separates small SVG helper (star) from higher-level composition (Flag)."
+          ],
+          "summary": "This TypeScript file defines three top-level functions related to rendering SVG flags. It declares a generic Svg helper, a small helper named star (documented in French as \"Petite \u00e9toile \u00e0 5 branches (centre cx, cy, rayon r)\") that produces a five-point star, and a Flag function which is the primary export for rendering a flag. The module also references a language-related type (LanguageCode) from a local i18n languages module, indicating the flag rendering may be language-aware or typed against supported language codes.\n\nTogether these functions encapsulate the flag-related SVG construction: Svg provides a wrapper or utility for SVG content, star generates a specific decorative SVG path for a five-point star, and Flag composes the SVG pieces to produce the final flag output. The file is focused on SVG construction and exports the pieces required to build flag visuals programmatically.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 1040,
+        "tokens_output": 1150
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:23:44Z",
+      "model": "gpt-5-mini",
+      "source_sha": "3277d9cee6e7213f8f57727aa2280b14e24b4057"
+    },
+    "src/components/LanguageSelect.tsx": {
+      "description": {
+        "classes": [
+          {
+            "base_classes": [],
+            "is_abstract": false,
+            "is_dataclass": false,
+            "is_enum": false,
+            "is_protocol": true,
+            "is_pydantic_model": false,
+            "line_end": 13,
+            "line_start": 6,
+            "name": "Props",
+            "qualified_name": "Props",
+            "response": {
+              "purpose": "Props defines the typed properties accepted by the LanguageSelect component. It specifies the currently selected language, the change handler, accessibility label, testing identifiers, and a layout flag.\n",
+              "responsibilities": [
+                "Provide the currently selected language via the value property (LanguageCode).",
+                "Expose an onChange callback that receives a LanguageCode when the selection changes.",
+                "Supply an ariaLabel string for accessibility purposes.",
+                "Carry testing identifiers (testId and optionTestPrefix) to support automated tests.",
+                "Indicate whether the control should use a full-width layout via the full boolean."
+              ],
+              "role_in_module": "This interface acts as the contract for the LanguageSelect component within src/components/LanguageSelect.tsx, ensuring callers supply the expected data and callbacks and enabling strong typing inside the component implementation."
+            }
+          }
+        ],
+        "extraction_quality": "structural",
+        "file_path": "src/components/LanguageSelect.tsx",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 80,
+            "line_start": 16,
+            "name": "LanguageSelect",
+            "qualified_name": "LanguageSelect",
+            "response": {
+              "parameters_summary": "value contient la langue s\u00e9lectionn\u00e9e, onChange est le callback appel\u00e9 quand la s\u00e9lection change, ariaLabel et testId servent pour l'accessibilit\u00e9 et les tests; optionTestPrefix est un pr\u00e9fixe de test pour les options (par d\u00e9faut 'language-option') et full est un bool\u00e9en optionnel pour activer un affichage \u00e9tendu.",
+              "purpose": "Rend un s\u00e9lecteur de langue affichant la liste des langues avec le drapeau associ\u00e9 \u00e0 chacune. Le composant permet de choisir une langue et g\u00e8re la s\u00e9lection via un callback.\n",
+              "returns_summary": "Retourne un \u00e9l\u00e9ment React (JSX) repr\u00e9sentant le contr\u00f4le de s\u00e9lection de langue."
+            },
+            "signature": "def LanguageSelect({ value, onChange, ariaLabel, testId, optionTestPrefix = 'language-option', full = false }: Props):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 35,
+            "line_start": 19,
+            "name": "current",
+            "qualified_name": "current",
+            "response": {
+              "parameters_summary": "l is the language value or language descriptor to be represented as the current selection (e.g., a language object or identifier passed into the function).",
+              "purpose": "Render or produce the current language selection element for the LanguageSelect component, wiring up keyboard and pointer event behavior via the nested onDown and onKey handlers. It encapsulates the logic needed to represent the provided language value and respond to user interactions.\n",
+              "returns_summary": "Returns the UI element (likely a React node) that represents the current language selection and includes the attached onDown and onKey interaction handlers."
+            },
+            "signature": "def current(l):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 25,
+            "line_start": 23,
+            "name": "onDown",
+            "qualified_name": "onDown",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Handle a mouse down event inside the LanguageSelect component. It reacts to a user's mouse interaction (e.g., pressing a mouse button) to initiate or control selection behavior in the component.\n",
+              "returns_summary": null
+            },
+            "signature": "def onDown(e: MouseEvent):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 28,
+            "line_start": 26,
+            "name": "onKey",
+            "qualified_name": "onKey",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Handles keyboard input events for the LanguageSelect component, responding to user key presses to control selection or navigation within the language selection UI. It centralizes keyboard interaction logic (e.g., arrow keys, Enter, Escape) so the component can react appropriately to user actions.\n",
+              "returns_summary": null
+            },
+            "signature": "def onKey(e: KeyboardEvent):"
+          }
+        ],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Declare the Props TypeScript interface that types the inputs accepted by the LanguageSelect component.",
+            "Render a language selection control that lists entries from the imported LANGUAGES collection.",
+            "Use the Flag component to display each language's flag alongside its label.",
+            "Manage UI state and interactions with React hooks (useState, useRef, useEffect) and show selection/chevron icons from lucide-react."
+          ],
+          "notable_patterns": [
+            "React functional component using hooks (useState, useRef, useEffect)",
+            "TypeScript typing for component props via an interface",
+            "Separation of i18n data from UI by importing LANGUAGES and LanguageCode",
+            "Composition of smaller UI pieces (Flag) and iconography (lucide-react)"
+          ],
+          "summary": "This file defines a React functional component, LanguageSelect, which renders a language selection UI using the provided LANGUAGES list and a Flag component for each language. The component relies on React hooks (useEffect, useRef, useState) to manage component state and lifecycle, and it uses lucide-react icons (Check, ChevronDown) for visual affordances. A Props interface is declared to type the component's input properties, and the LanguageSelect component itself presents a list of languages with their flags and selection indicators.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 1430,
+        "tokens_output": 1488
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:23:49Z",
+      "model": "gpt-5-mini",
+      "source_sha": "1b88d6c21af0e7c211aee77eee019e0532f8c68a"
+    },
+    "src/components/PreviewModal.tsx": {
+      "description": {
+        "classes": [
+          {
+            "base_classes": [],
+            "is_abstract": false,
+            "is_dataclass": false,
+            "is_enum": false,
+            "is_protocol": true,
+            "is_pydantic_model": false,
+            "line_end": 52,
+            "line_start": 46,
+            "name": "Target",
+            "qualified_name": "Target",
+            "response": {
+              "purpose": "Represents a file-system target (file or directory) exposed to the preview modal, carrying both identifying metadata and the binary content needed for rendering. It provides a typed shape for items that can be previewed in the UI.\n",
+              "responsibilities": [
+                "Hold identifying metadata for the target: its name and path within the project or storage.",
+                "Indicate whether the target is a directory or a regular file via the isDir flag.",
+                "Provide the size of the target in bytes for display or decision-making.",
+                "Expose the binary contents of the target as a Blob for rendering or downloading."
+              ],
+              "role_in_module": "Used in src/components/PreviewModal.tsx to type the item being previewed or managed by the modal, ensuring the component can access both metadata and content consistently. It standardizes how previewable items are represented across the component's logic."
+            }
+          },
+          {
+            "base_classes": [],
+            "is_abstract": false,
+            "is_dataclass": false,
+            "is_enum": false,
+            "is_protocol": true,
+            "is_pydantic_model": false,
+            "line_end": 153,
+            "line_start": 148,
+            "name": "Props",
+            "qualified_name": "Props",
+            "response": {
+              "purpose": "Props defines the shape of the properties passed into a PreviewModal component. It describes the data and callbacks the modal needs to display a Job preview, control its visibility, and communicate user actions back to the parent.\n",
+              "responsibilities": [
+                "Indicate whether the preview modal is currently open via the open boolean.",
+                "Provide the Job object whose details will be displayed inside the modal.",
+                "Expose an onClose callback to notify the parent when the modal should be closed.",
+                "Expose an onReveal callback that accepts a file path string to request revealing or navigating to a specific resource related to the Job."
+              ],
+              "role_in_module": "This interface types the component props for the PreviewModal in the module, ensuring the component receives the expected data and callbacks for rendering and user interactions."
+            }
+          }
+        ],
+        "extraction_quality": "structural",
+        "file_path": "src/components/PreviewModal.tsx",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 25,
+            "line_start": 22,
+            "name": "mimeOf",
+            "qualified_name": "mimeOf",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Returns the MIME type string corresponding to the provided file name. It determines the appropriate content type (e.g., \"image/png\", \"text/plain\") based on the file name or its extension.\n",
+              "returns_summary": null
+            },
+            "signature": "def mimeOf(name: string) -> string:"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 37,
+            "line_start": 27,
+            "name": "kindOf",
+            "qualified_name": "kindOf",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Determine the specific kind/category for a filesystem entry based on its name and whether it is a directory. It uses the provided name and isDir flag to classify the entry into a Kind value.\n",
+              "returns_summary": "Returns a Kind value that represents the classified type/category of the entry (for example different file kinds or directory)."
+            },
+            "signature": "def kindOf(name: string, isDir: boolean) -> Kind:"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 44,
+            "line_start": 39,
+            "name": "familyOfExt",
+            "qualified_name": "familyOfExt",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Takes a single string input and returns one of four specific string-literal values. It categorizes or maps the input string into one of four predefined families or groups represented by those string literals.\n",
+              "returns_summary": "Returns one of four specific string-literal values (the function's discrete set of possible return values) indicating which family or category the input belongs to."
+            },
+            "signature": "def familyOfExt(e: string) -> ' ' | ' ' | ' ' | ' ':"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 108,
+            "line_start": 61,
+            "name": "usePreview",
+            "qualified_name": "usePreview",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "A React hook that manages preview-related state and behavior for the given target. It accepts an optional target to set up and return the preview state used by the PreviewModal component.\n",
+              "returns_summary": null
+            },
+            "signature": "def usePreview(target: Target | null) -> PreviewState:"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 146,
+            "line_start": 110,
+            "name": "Preview",
+            "qualified_name": "Preview",
+            "response": {
+              "parameters_summary": "state is a PreviewState object that drives the modal's content and visibility; name is a string used to identify or title the preview being shown.",
+              "purpose": "A React component that renders a preview modal UI for a given item. It uses the provided preview state to control what content and visibility the modal should display and labels or identifies the preview with the provided name.\n",
+              "returns_summary": "Returns a JSX element representing the preview modal UI."
+            },
+            "signature": "def Preview({ state, name }: { state: PreviewState; name: string }):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 228,
+            "line_start": 155,
+            "name": "PreviewModal",
+            "qualified_name": "PreviewModal",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "PreviewModal is a React component that renders a modal dialog used to preview details of a given job. It controls visibility with the open prop and provides callbacks for closing the modal and revealing additional information or actions related to the job.\n",
+              "returns_summary": null
+            },
+            "signature": "def PreviewModal({ open, job, onClose, onReveal }: Props):"
+          }
+        ],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Provide type definitions (Target, Props) used by preview-related components and hooks.",
+            "Offer utility functions (mimeOf, kindOf, familyOfExt) to derive MIME, kind, and family data from file names and metadata.",
+            "Expose a custom hook (usePreview) that manages preview-specific state and effects for previewable targets.",
+            "Render preview content through Preview and present it in a modal via PreviewModal, integrating localization, icons, and desktop engine actions."
+          ],
+          "notable_patterns": [
+            "Uses React hooks (useEffect, useState) for component state and side effects.",
+            "Separates concerns into small utilities, a custom hook, and presentational components.",
+            "Integrates localization (useI18n) and format/extension helpers (extOf) to drive UI behavior.",
+            "Uses a shared Modal component and lucide-react icon components for consistent UI presentation.",
+            "Interacts with a desktop engine module for platform-specific actions (imported as desktop)."
+          ],
+          "summary": "This file provides a React-based preview modal and supporting utilities for determining MIME types and file family information. It exports two TypeScript interfaces, Target and Props, several small helper functions (mimeOf, kindOf, familyOfExt), a custom hook usePreview for managing preview state, and two React components: Preview (renders preview content) and PreviewModal (wraps Preview in a modal UI). The components and hook integrate with localization (useI18n), format/extension utilities (extOf), and desktop engine functionality, and they use lucide-react icons and a shared Modal component for presentation.\n\nThe helpers compute MIME and kind/family information based on file names and provided MIME metadata. usePreview manages internal state needed to drive the Preview UI and PreviewModal composes that UI into a modal window that supports actions such as downloading or opening files via the desktop engine. The module-level exports are intended for use wherever a file preview feature is required in the application UI.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 2071,
+        "tokens_output": 2204
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:23:55Z",
+      "model": "gpt-5-mini",
+      "source_sha": "3902bba15d372273d08c3fc300c0233a3a9b547b"
+    },
+    "src/components/SettingsModal.tsx": {
+      "description": {
+        "classes": [
+          {
+            "base_classes": [],
+            "is_abstract": false,
+            "is_dataclass": false,
+            "is_enum": false,
+            "is_protocol": true,
+            "is_pydantic_model": false,
+            "line_end": 31,
+            "line_start": 20,
+            "name": "Props",
+            "qualified_name": "Props",
+            "response": {
+              "purpose": "Props defines the shape of the properties passed into the SettingsModal component. It declares the data and callbacks the modal needs to render current settings, manage themes, and respond to user actions.\n",
+              "responsibilities": [
+                "Convey whether the settings modal is open and provide an onClose callback to dismiss it.",
+                "Supply the current Settings object and an update function to apply partial changes to those settings.",
+                "Provide available Theme options, a saveCustom callback to persist user-defined themes, and a desktop flag to indicate platform-specific behavior.",
+                "Expose engine availability/status through engines and surface user action callbacks such as onPickOutput and onOpenLegal."
+              ],
+              "role_in_module": "This interface documents the Props expected by the SettingsModal component in src/components/SettingsModal.tsx, ensuring the component receives consistent data and callbacks for rendering and interaction. It centralizes the contract between the modal and its parent regarding settings, themes, platform context, and user actions."
+            }
+          }
+        ],
+        "extraction_quality": "structural",
+        "file_path": "src/components/SettingsModal.tsx",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 40,
+            "line_start": 33,
+            "name": "Section",
+            "qualified_name": "Section",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "A React functional component that groups and labels a portion of the settings UI. It takes a title string and renders that title together with the provided children content as a distinct section within the SettingsModal.\n",
+              "returns_summary": "Returns a React element (JSX) representing the titled section containing the provided children."
+            },
+            "signature": "def Section({ title, children }: { title: string; children: React.ReactNode }):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 235,
+            "line_start": 42,
+            "name": "SettingsModal",
+            "qualified_name": "SettingsModal",
+            "response": {
+              "parameters_summary": "Key parameters include open (boolean) to control modal visibility, onClose (callback) to close the modal, settings (current settings object) and update (callback) to modify them, themes (list) plus saveCustom/import/export callbacks for theme management, desktop (flag) to indicate desktop environment, engines (available engine list) and onPickOutput (callback) to select output targets, and onOpenLegal (callback) to open legal info.",
+              "purpose": "SettingsModal is a React component that renders and manages an application settings modal dialog. It provides UI and handlers for editing and persisting settings, managing themes (create, edit, remove, import/export), selecting engines and output options, and accessing legal information.\n",
+              "returns_summary": null
+            },
+            "signature": "def SettingsModal({ open, onClose, settings, update, themes, saveCustom, desktop, engines, onPickOutput, onOpenLegal }: Props):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 54,
+            "line_start": 47,
+            "name": "custom",
+            "qualified_name": "custom",
+            "response": {
+              "parameters_summary": "th is the single argument supplied to custom and is used by the function (and its nested current function) to determine the produced behavior or values; its exact shape is not specified in the extracted data.",
+              "purpose": "custom is a function defined in SettingsModal.tsx that accepts a single argument and encapsulates behavior including a nested function named current. It organizes or computes values/behavior derived from the provided argument and exposes the nested current helper for use within the modal component.\n",
+              "returns_summary": "custom returns whatever value or object is produced by its internal logic (potentially exposing or relying on the nested current function); the exact return type is not specified in the extracted data."
+            },
+            "signature": "def custom(th):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 54,
+            "line_start": 48,
+            "name": "current",
+            "qualified_name": "current",
+            "response": {
+              "parameters_summary": "th is the input that represents a theme or theme identifier passed into the function; it is used as the source from which the function derives the current theme state or displayable theme name.",
+              "purpose": "Determine and return the currently selected theme information for the SettingsModal component based on the provided theme input. It uses an inner helper function (themeName) to derive or format the theme's name before producing the result.\n",
+              "returns_summary": "Returns the computed representation of the current theme (likely an object or string name) that will be used by the SettingsModal to display or apply the active theme."
+            },
+            "signature": "def current(th):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 54,
+            "line_start": 50,
+            "name": "themeName",
+            "qualified_name": "themeName",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Generate a user-facing representation for a given Theme value used in the Settings modal. It formats or constructs the theme's display name and provides an embedded preview helper to show what the theme looks like.\n",
+              "returns_summary": "Returns a value used to render the theme's display (for example a string or a JSX/React node) and leverages the nested preview function to produce a visual preview."
+            },
+            "signature": "def themeName(th: Theme):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 54,
+            "line_start": 52,
+            "name": "preview",
+            "qualified_name": "preview",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Applies the provided color settings to a live preview inside the settings modal so users can see how their chosen Colors will look. It takes the Colors object and updates the preview visuals accordingly.\n",
+              "returns_summary": null
+            },
+            "signature": "def preview(colors: Colors):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 59,
+            "line_start": 56,
+            "name": "stopEditing",
+            "qualified_name": "stopEditing",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Exits the editing mode in the SettingsModal component, reverting the UI and internal state from an active edit state back to its normal (non-editing) state. It likely clears any temporary edit indicators and finalizes or cancels in-progress changes so the modal returns to its default view.\n",
+              "returns_summary": null
+            },
+            "signature": "def stopEditing():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 64,
+            "line_start": 61,
+            "name": "close",
+            "qualified_name": "close",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Closes the SettingsModal component, undoing or hiding the modal UI and any associated state that indicates the modal is open. It is a simple action handler intended to be used when the user cancels or finishes interacting with the settings dialog.\n",
+              "returns_summary": null
+            },
+            "signature": "def close():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 68,
+            "line_start": 66,
+            "name": "startNew",
+            "qualified_name": "startNew",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Initialize and begin a new theme or workspace using the provided Theme object. It uses the given theme as the basis for starting a fresh configuration or editing session within the settings modal.\n",
+              "returns_summary": null
+            },
+            "signature": "def startNew(from: Theme):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 78,
+            "line_start": 70,
+            "name": "save",
+            "qualified_name": "save",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Saves a settings entry identified by the provided name using the given Colors object. It contains a nested exists function that is likely used to detect whether an entry with the same name already exists before saving.\n",
+              "returns_summary": null
+            },
+            "signature": "def save(name: string, colors: Colors):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 75,
+            "line_start": 73,
+            "name": "exists",
+            "qualified_name": "exists",
+            "response": {
+              "parameters_summary": "c is the value to be tested for existence; the name implies any type can be passed in for the presence check.",
+              "purpose": "Checks whether the provided value exists (i.e., is not null or undefined). It is a small utility used to determine presence of the input within the SettingsModal context.\n",
+              "returns_summary": "Returns a boolean indicating whether c is considered to exist (true if not null/undefined, false otherwise)."
+            },
+            "signature": "def exists(c):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 83,
+            "line_start": 80,
+            "name": "remove",
+            "qualified_name": "remove",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Removes the provided Theme. This function is intended to delete or unregister the given Theme from the SettingsModal's managed themes or state.\n",
+              "returns_summary": null
+            },
+            "signature": "def remove(th: Theme):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 92,
+            "line_start": 85,
+            "name": "exportTheme",
+            "qualified_name": "exportTheme",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Export the provided Theme object so it can be saved or shared. The function takes a Theme and performs the necessary serialization and export steps (for example preparing data for download or copying it to the clipboard).\n",
+              "returns_summary": null
+            },
+            "signature": "def exportTheme(th: Theme):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": true,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 104,
+            "line_start": 94,
+            "name": "importTheme",
+            "qualified_name": "importTheme",
+            "response": {
+              "parameters_summary": "file is a File object representing the theme file to import (for example, a theme JSON or similar file selected by the user).",
+              "purpose": "Imports a theme from a provided File into the application\u2019s settings. It reads the given file and applies or installs the theme data so it becomes available in the Settings modal.\n",
+              "returns_summary": "As an async function, it returns a Promise that resolves when the import operation has completed."
+            },
+            "signature": "async def importTheme(file: File):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 108,
+            "line_start": 106,
+            "name": "engineLine",
+            "qualified_name": "engineLine",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Renders a single settings line for an external engine (ffmpeg) within the SettingsModal, using the provided display label and the engine status object. It assembles UI elements that reflect the engine's current status and controls related to that engine.\n",
+              "returns_summary": "Returns a React JSX element (a settings row) representing the engine line, including status indicators and any interactive controls for the provided engine."
+            },
+            "signature": "def engineLine(label: string, tool: EnginesStatus['ffmpeg']):"
+          }
+        ],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Provide a SettingsModal React component that renders the application settings UI inside a Modal and composes ThemeEditor and LanguageSelect controls.",
+            "Expose a Section helper for organizing labeled sections inside the modal.",
+            "Integrate theme handling by using parseTheme and applyTheme and types for Theme and Colors to load, edit, import, and export theme configurations.",
+            "Use internationalization hooks and message keys to localize UI text and incorporate application metadata (APP_VERSION, REPO_URL, author credits) into the modal display."
+          ],
+          "notable_patterns": [
+            "Functional React components using hooks (useCallback, useRef, useState)",
+            "Composable UI via smaller components (Modal, ThemeEditor, LanguageSelect)",
+            "Separation of concerns with typed models (Settings, Theme, Colors) and utility functions (applyTheme, parseTheme)",
+            "Integration with i18n for localized strings and with app metadata constants for display"
+          ],
+          "summary": "This file defines a React settings modal used to present and modify application settings. It exports a SettingsModal component that composes smaller UI pieces\u2014such as a Section helper, ThemeEditor, LanguageSelect and a generic Modal wrapper\u2014along with hooks and utilities for theme parsing and application, internationalization, and integration with application version and repository metadata. The component relies on TypeScript types for Settings, Theme and Colors, and accepts engine status and localized message keys to render appropriate controls and information.\n\nThe module integrates UI actions such as importing/exporting themes, copying settings, and displaying author and repository credits. It leverages React hooks (useCallback, useRef, useState) for internal state and event handling, and uses external pieces like applyTheme/parseTheme and i18n utilities to manage runtime appearance and language selection within the modal.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 3578,
+        "tokens_output": 3925
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:24:17Z",
+      "model": "gpt-5-mini",
+      "source_sha": "6e3862e40829931119d85393cf6edc871c541668"
+    },
+    "src/i18n/locales/az.ts": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "structural",
+        "file_path": "src/i18n/locales/az.ts",
+        "functions": [],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Declare a dependency on the Messages type from the French locale module to match the expected translation shape.",
+            "Provide an Azerbaijani (az) messages object that conforms to the Messages type for use by the i18n system.",
+            "Serve as the single export point for Azerbaijani translations consumed by the application."
+          ],
+          "notable_patterns": [
+            "Imports a type-only definition from a sibling locale file to enforce the translation object shape",
+            "Module-level export of localization data rather than declaring classes or functions"
+          ],
+          "summary": "This TypeScript module represents the Azerbaijani (az) localization file for the application's i18n system. It is a module-level file that imports a type alias Messages from a sibling locale file ('./fr') to ensure the exported translations conform to the expected shape. The file contains no classes, functions, or methods; its purpose is to hold and export a Messages-compatible object with Azerbaijani translations for use by the rest of the application.\n\n The module is structured as a plain locale resource: it declares the type dependency on Messages and then provides the concrete localized values. Consumers import this module to obtain Azerbaijani strings keyed the same way as other locale files so that the application can present UI text in Azerbaijani.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 338,
+        "tokens_output": 411
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:23:40Z",
+      "model": "gpt-5-mini",
+      "source_sha": "262dadaed3cc5915b41a5a0d4c43d2830f230fef"
+    },
+    "src/i18n/locales/en.ts": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "structural",
+        "file_path": "src/i18n/locales/en.ts",
+        "functions": [],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Declare and export the English set of localized messages used by the application.",
+            "Use the Messages type imported from ./fr to statically type the shape of the locale object.",
+            "Serve as the canonical English resource that the i18n system consumes at runtime or build time.",
+            "Maintain parity with other locale modules by matching the structure required by the Messages type."
+          ],
+          "notable_patterns": [
+            "Imports a type-only definition from a sibling locale file (./fr), indicating typed locale shape reuse across locale modules."
+          ],
+          "summary": "This TypeScript module provides the English locale data for the application's internationalization layer. It imports the Messages type from a sibling file (./fr) to ensure the exported message structure conforms to the expected shape used across locales. The file's purpose is to hold and export the set of English translations that the rest of the application can import and use for rendering localized text.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 337,
+        "tokens_output": 273
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:23:40Z",
+      "model": "gpt-5-mini",
+      "source_sha": "2d755bf3d98c72e5077e3e4addc68aa677f5c865"
+    },
+    "src/i18n/locales/es.ts": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "structural",
+        "file_path": "src/i18n/locales/es.ts",
+        "functions": [],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Declare and contain the Spanish translation messages for the application.",
+            "Use the imported Messages type to ensure the exported message object matches the expected shape.",
+            "Export the Spanish messages so they can be consumed by the i18n system or other modules."
+          ],
+          "notable_patterns": [
+            "Uses a type-only import (import type) to reference the Messages shape from another locale module.",
+            "Module-level export of locale/message data rather than defining functions or classes."
+          ],
+          "summary": "This TypeScript module provides the Spanish (es) localization for the application's i18n system. It imports the Messages type from a sibling locale module and is structured to hold the set of translated message strings (or nested message objects) that conform to that Messages type, then export them for use by the rest of the application.\n\nThe file is a locale resource module: it does not declare classes or functions, but instead serves as a typed container for Spanish message catalog data that other parts of the application can import and consume at runtime or build time.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 337,
+        "tokens_output": 363
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:23:42Z",
+      "model": "gpt-5-mini",
+      "source_sha": "0cbf507ae53889b304f76a106441e6c6d7597bad"
+    },
+    "src/i18n/locales/fr.ts": {
+      "description": {
+        "classes": [
+          {
+            "base_classes": [],
+            "is_abstract": false,
+            "is_dataclass": false,
+            "is_enum": false,
+            "is_protocol": true,
+            "is_pydantic_model": false,
+            "line_end": 161,
+            "line_start": 161,
+            "name": "Messages",
+            "qualified_name": "Messages",
+            "response": {
+              "purpose": "The Messages interface defines the TypeScript shape for the French localization object exported from src/i18n/locales/fr.ts. It specifies the contract that the French translations must satisfy so the rest of the codebase can consume localized strings in a type-safe manner.\n",
+              "responsibilities": [
+                "Describe the expected structure and keys of the French translation object",
+                "Provide compile-time type checking to ensure all required message entries are present and correctly typed",
+                "Serve as a single source of truth for the shape of localization data used by the French locale file",
+                "Facilitate safe consumption of localized strings by other parts of the application"
+              ],
+              "role_in_module": "Within the fr.ts file, Messages acts as the type declaration for the exported French messages object. It ensures the module exports a translation object that conforms to the application-wide i18n expectations."
+            }
+          }
+        ],
+        "extraction_quality": "structural",
+        "file_path": "src/i18n/locales/fr.ts",
+        "functions": [],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Declare the Messages interface that specifies the expected structure of French translation entries.",
+            "Provide the MessageKey type that represents the set of valid message keys derived from the fr message object.",
+            "Serve as the TypeScript locale module for French translations, binding type definitions to the runtime message map."
+          ],
+          "notable_patterns": [
+            "Defines a TypeScript interface to represent the shape of localization messages.",
+            "Uses keyof typeof to derive a key union type from a runtime object (MessageKey)."
+          ],
+          "summary": "This TypeScript module represents the French localization surface for the application. It declares an interface named Messages that describes the shape of the translation payload expected from this locale module, and it exposes a module-level type alias MessageKey which is defined as the union of the keys of the runtime fr object (keyof typeof fr). The file therefore ties a compile-time shape (Messages) to the actual message object keys to ensure consistency between the declared structure and the concrete French message map.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 500,
+        "tokens_output": 608
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:24:45Z",
+      "model": "gpt-5-mini",
+      "source_sha": "fa939e0d9ab453c5ee4523b3d5c9a1dd567c1a7c"
+    },
+    "src/i18n/locales/it.ts": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "structural",
+        "file_path": "src/i18n/locales/it.ts",
+        "functions": [],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Declare and export the Italian set of localized messages that implement the shared Messages type.",
+            "Import the Messages type from the French locale module to enforce type compatibility with other locale message objects.",
+            "Serve as the central place to add or update Italian translations used throughout the application."
+          ],
+          "notable_patterns": [
+            "type-only import for cross-locale message shape enforcement"
+          ],
+          "summary": "This TypeScript module provides Italian locale support for the application's internationalization system. It imports the Messages type from the French locale module to ensure any exported message object conforms to the shared Messages shape, and it is intended to contain the Italian translations that the rest of the app will consume for UI text and labels.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 338,
+        "tokens_output": 230
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:24:42Z",
+      "model": "gpt-5-mini",
+      "source_sha": "c918127900ad3c73721208388d0dff211621cf05"
+    },
+    "src/i18n/locales/kk.ts": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "structural",
+        "file_path": "src/i18n/locales/kk.ts",
+        "functions": [],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Provide a Kazakh (kk) locale module that supplies localized message strings for the application.",
+            "Use the Messages type from the French locale module to enforce a consistent message shape across locales.",
+            "Serve as an import target for the i18n system so Kazakh translations can be loaded and used where needed."
+          ],
+          "notable_patterns": [
+            "Type-only import for ensuring locale object shape (import type { Messages } from './fr')",
+            "Locale file pattern that pairs a language code filename (kk) with a shared Messages type"
+          ],
+          "summary": "This TypeScript module is a locale file for the Kazakh language (kk). It references a Messages type from the French locale module to ensure the exported message object conforms to the shared message shape used across locales. The file is intended to contain the localized message strings for the application, typed to match the Messages interface so consumers can rely on a consistent structure when loading or using Kazakh translations.\n\nBy importing the Messages type from './fr', the module aligns its exports with the established message contract used by other locale modules. Consumers of this file import the default/localized object to display Kazakh-language UI text, error messages, and other i18n content in a type-safe manner.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 338,
+        "tokens_output": 343
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:24:42Z",
+      "model": "gpt-5-mini",
+      "source_sha": "db956d4c3d99036a3101ac29b1ff921aea08e9b6"
+    },
+    "src/i18n/locales/ky.ts": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "structural",
+        "file_path": "src/i18n/locales/ky.ts",
+        "functions": [],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Declare and export the Kyrgyz (ky) locale messages data for the application.",
+            "Use the Messages type imported from './fr' to type the exported messages object.",
+            "Provide a drop-in locale module that matches the shape expected by the rest of the i18n system."
+          ],
+          "notable_patterns": [
+            "imports a type-only definition from a sibling locale module ('import type { Messages } from \"./fr\"')"
+          ],
+          "summary": "This TypeScript module provides a locale-specific messages object for the Kyrgyz (ky) locale. It imports the Messages type from a nearby French locale module to apply a consistent type shape to the exported messages object, ensuring the exported data conforms to the expected structure used by the i18n system.\n\nThe file contains no classes or functions; its role is to host and export locale data typed with the Messages interface. Consumers of this module will import the ky messages object to supply Kyrgyz translations where the application expects the Messages shape.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 338,
+        "tokens_output": 290
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:24:43Z",
+      "model": "gpt-5-mini",
+      "source_sha": "5417752e3099eac2655f92e39cafcc5265de44d0"
+    },
+    "src/i18n/locales/pt.ts": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "structural",
+        "file_path": "src/i18n/locales/pt.ts",
+        "functions": [],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Declare and export the Portuguese message catalog used by the internationalization system.",
+            "Conform the exported data to the Messages type imported from './fr' to ensure shape consistency.",
+            "Provide a single location for Portuguese translations so other modules can import localized strings."
+          ],
+          "notable_patterns": [
+            "Imports a Messages type from a sibling locale module ('./fr'), indicating typed locale objects.",
+            "Implements a locale-specific module pattern where each language lives in its own file."
+          ],
+          "summary": "This TypeScript module provides the Portuguese (pt) localization for the application's user-facing messages. It references a Messages type from a sibling module ('./fr'), indicating that the exported data conforms to that shape. The file's role is to supply the translated message catalog for Portuguese consumers of the i18n system, matching the structure expected by other locale modules in the codebase.\n\nAs a locale file, it is intended to be imported wherever localized strings are required. It serves as a typed container for message keys and their Portuguese translations, ensuring consistency with the Messages contract defined elsewhere in the repository.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 338,
+        "tokens_output": 311
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:24:42Z",
+      "model": "gpt-5-mini",
+      "source_sha": "454a0f47e22e88e8b01a1f176160a85bfc191f19"
+    },
+    "src/i18n/locales/tk.ts": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "structural",
+        "file_path": "src/i18n/locales/tk.ts",
+        "functions": [],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Import the Messages type from the './fr' module to express the expected shape of the localization object.",
+            "Provide and export a message catalog for the 'tk' (Turkmen) locale that adheres to the Messages type.",
+            "Serve as a source of localized strings for the application\u2019s internationalization system.",
+            "Ensure TypeScript type safety for locale data by using a type-only import for the Messages contract."
+          ],
+          "notable_patterns": [
+            "Uses a type-only import (import type) to depend on a Messages type without creating a runtime dependency",
+            "Module is structured as a locale bundle intended to export a plain object of translated messages"
+          ],
+          "summary": "This TypeScript module represents a localization bundle for the 'tk' (Turkmen) locale. It imports the Messages type from a sibling locale module ('./fr') and is intended to declare and export an object that conforms to that Messages type so the rest of the application can consume Turkmen translations in a type-safe manner. The file contains no classes or functions; its role is to hold locale-specific data structured according to the Messages type contract.\n\nIn practice, this file is part of the i18n/locales directory and is responsible for providing the Turkmen-language message catalog. By using a type-only import of Messages it ensures that the exported message object matches the shape expected by the broader localization system without adding runtime dependencies on the French locale module.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 338,
+        "tokens_output": 379
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:24:43Z",
+      "model": "gpt-5-mini",
+      "source_sha": "c5411b7bdfd797a914eec3aca4fa8585564e93c6"
+    },
+    "src/i18n/locales/tr.ts": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "structural",
+        "file_path": "src/i18n/locales/tr.ts",
+        "functions": [],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Provide the Turkish localization data for the application's i18n system.",
+            "Import the Messages type from the French locale to ensure the Turkish messages conform to the same shape and typings.",
+            "Export the Turkish messages object so it can be consumed by the rest of the application as a locale module."
+          ],
+          "notable_patterns": [
+            "Imports a locale-specific type (Messages) from another locale module to enforce consistent shape across locales.",
+            "Follows a per-locale module pattern under src/i18n/locales for organizing translations."
+          ],
+          "summary": "This TypeScript module defines the Turkish (tr) localization for the application and imports the Messages type from the French locale file to ensure the exported message set conforms to the shared message shape. The file exists as one of the locale modules under src/i18n/locales and is responsible for providing the localized strings for Turkish consumers of the internationalization system while using the imported Messages type to preserve type safety across locales.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 337,
+        "tokens_output": 284
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:24:43Z",
+      "model": "gpt-5-mini",
+      "source_sha": "71fba9e4fb2c0a0503ee3064187f245528cfdab0"
+    },
+    "src/i18n/locales/tt.ts": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "structural",
+        "file_path": "src/i18n/locales/tt.ts",
+        "functions": [],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Import the Messages type definition from the French locale module to reuse the established message shape.",
+            "Provide a typed container for Tatar (tt) translation strings that matches the Messages interface expected by the application.",
+            "Serve as the locale-specific module that other parts of the codebase import to obtain Tatar translations."
+          ],
+          "notable_patterns": [
+            "uses a type-only import to reuse message shape definitions across locale files"
+          ],
+          "summary": "This file is a TypeScript locale module for the Tatar language variant (tt). It imports the Messages type from the French locale module ('./fr') to ensure the exported messages object conforms to the same shape used across locales. The file's purpose is to hold the typed collection of translation strings for the Tatar locale so that the rest of the application can consume localized messages with compile-time type checking.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 338,
+        "tokens_output": 325
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:24:43Z",
+      "model": "gpt-5-mini",
+      "source_sha": "58b08adf082803782d4c773ff22c55a56afca496"
+    },
+    "src/i18n/locales/ug.ts": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "structural",
+        "file_path": "src/i18n/locales/ug.ts",
+        "functions": [],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Declare and export a messages object containing Uyghur translations for the application.",
+            "Use the imported Messages type to ensure the exported object matches the expected locale structure.",
+            "Serve as the module that i18n consumers import when the Uyghur locale is selected."
+          ],
+          "notable_patterns": [
+            "imports a type-only Messages definition from a sibling locale module",
+            "module acts as a data-only locale resource (no functions or classes)"
+          ],
+          "summary": "This TypeScript module defines the Uyghur (ug) localization messages used by the application. It imports the Messages type from a sibling French locale file to ensure the exported messages object conforms to the expected structure, and then supplies the locale-specific strings for use by the i18n system.\n\nThe file does not declare classes or functions; its purpose is to hold a single, typed data object containing translations for the Uyghur locale. Consumers import this module to obtain Uyghur text for UI labels, help text, error messages, and other user-facing strings.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 338,
+        "tokens_output": 300
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:24:45Z",
+      "model": "gpt-5-mini",
+      "source_sha": "338a5ba2792396d5887b6f2c68fe4780d6f04b48"
+    },
+    "src/i18n/locales/uz.ts": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "structural",
+        "file_path": "src/i18n/locales/uz.ts",
+        "functions": [],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Import the Messages type from './fr' to ensure the Uzbek locale data conforms to the same message shape.",
+            "Provide an Uzbek-language set of messages that match the Messages type for use by the i18n system.",
+            "Be available as a module that can be imported where Uzbek translations are required by the application."
+          ],
+          "notable_patterns": [
+            "Uses a type-only import (import type) to bring in the Messages interface without importing runtime values."
+          ],
+          "summary": "This TypeScript module is a locale file for Uzbek translations used by the application's internationalization layer. It imports the Messages type from a sibling './fr' module to establish the expected shape of the translation data and is intended to provide Uzbek language message entries that conform to that type.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 338,
+        "tokens_output": 306
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:24:45Z",
+      "model": "gpt-5-mini",
+      "source_sha": "031d460556d8dc2de9726dec7e7b4666f2364a47"
+    },
+    "src/theme.ts": {
+      "description": {
+        "classes": [
+          {
+            "base_classes": [],
+            "is_abstract": false,
+            "is_dataclass": false,
+            "is_enum": false,
+            "is_protocol": true,
+            "is_pydantic_model": false,
+            "line_end": 14,
+            "line_start": 9,
+            "name": "Theme",
+            "qualified_name": "Theme",
+            "response": {
+              "purpose": "Represents a named theme configuration used by the application, uniquely identified by an id and carrying a human-readable name. It indicates whether the theme is a built-in option and encapsulates the palette or color settings via a Colors object.\n",
+              "responsibilities": [
+                "Provide a unique identifier (id) and human-friendly name for a theme.",
+                "Flag whether the theme is built into the application (builtin) or user-defined.",
+                "Contain all color-related settings through the colors property to be consumed by styling code.",
+                "Serve as a simple data holder that can be passed around to apply or persist visual appearance choices."
+              ],
+              "role_in_module": "As a core data interface in src/theme.ts, Theme defines the shape of theme objects used throughout the module for managing and applying visual styles. It standardizes how theme identity, origin, and color information are represented and exchanged."
+            }
+          }
+        ],
+        "extraction_quality": "structural",
+        "file_path": "src/theme.ts",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 122,
+            "line_start": 119,
+            "name": "hexToRgb",
+            "qualified_name": "hexToRgb",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Convert a hexadecimal color string into its RGB components. The function parses the provided hex color code and returns the corresponding red, green, and blue channel values as numbers.\n",
+              "returns_summary": null
+            },
+            "signature": "def hexToRgb(hex: string) -> [number, number, number]:"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 130,
+            "line_start": 124,
+            "name": "luminance",
+            "qualified_name": "luminance",
+            "response": {
+              "parameters_summary": "hex is a hexadecimal color string (e.g., \"#RRGGBB\" or possibly shorthand forms) that identifies the color whose luminance will be computed.",
+              "purpose": "Calculates the perceived luminance of a color specified by a hexadecimal color string. It converts the hex color to its RGB components and computes a single luminance number representing brightness.\n",
+              "returns_summary": "Returns a numeric luminance value (typically a normalized brightness measure for the provided color, e.g., on a scale where 0 is darkest and 1 is brightest)."
+            },
+            "signature": "def luminance(hex: string) -> number:"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 136,
+            "line_start": 133,
+            "name": "contrast",
+            "qualified_name": "contrast",
+            "response": {
+              "parameters_summary": "a and b are strings representing colors (for example hex or other CSS color formats) to be compared for contrast.",
+              "purpose": "Calculates the WCAG contrast ratio between two colors, returning a value on the 1 to 21 scale. The function is intended to help assess whether color combinations meet accessibility thresholds (for example, 4.5 is the recommended minimum for normal text).\n",
+              "returns_summary": "A number giving the computed contrast ratio between the two input colors according to the WCAG scale."
+            },
+            "signature": "def contrast(a: string, b: string) -> number:"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 149,
+            "line_start": 143,
+            "name": "applyTheme",
+            "qualified_name": "applyTheme",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Applies the provided Theme to the application or UI by updating the runtime styling and theme-related settings. It takes the supplied Theme object and maps its values to the relevant CSS variables, style tokens, or internal theme state so the new appearance takes effect immediately.\n",
+              "returns_summary": null
+            },
+            "signature": "def applyTheme(theme: Theme):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 163,
+            "line_start": 152,
+            "name": "parseTheme",
+            "qualified_name": "parseTheme",
+            "response": {
+              "parameters_summary": "raw is the untyped input to validate (for example the result of JSON.parse on a theme file); the function inspects this value to determine whether it conforms to the Theme shape.",
+              "purpose": "Validates an imported theme (typically parsed from a .json file) and converts it into a Theme object when valid. It checks the raw input structure and contents to ensure they meet the expected Theme shape and returns null if validation fails.\n",
+              "returns_summary": null
+            },
+            "signature": "def parseTheme(raw: unknown) -> Theme | null:"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 178,
+            "line_start": 167,
+            "name": "loadCustomThemes",
+            "qualified_name": "loadCustomThemes",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Loads and returns the set of custom themes available to the application. The function gathers or constructs Theme objects representing those custom themes and returns them as an array.\n",
+              "returns_summary": null
+            },
+            "signature": "def loadCustomThemes() -> Theme[]:"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 186,
+            "line_start": 180,
+            "name": "saveCustomThemes",
+            "qualified_name": "saveCustomThemes",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Saves an array of custom Theme objects so they are recorded for later use by the application. The function takes the provided Theme[] and persists or updates the application's stored custom themes.\n",
+              "returns_summary": null
+            },
+            "signature": "def saveCustomThemes(themes: Theme[]):"
+          }
+        ],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Define the Theme shape and a fixed set of color tokens used across the application.",
+            "Convert and analyse colors via hexToRgb and luminance and compute WCAG-style contrast with contrast.",
+            "Validate and parse imported theme JSON into the internal Theme shape using parseTheme.",
+            "Apply a Theme at runtime through applyTheme and persist user themes with loadCustomThemes and saveCustomThemes.",
+            "Provide builtin themes and constants (BUILTIN_THEMES, DEFAULT_THEME_ID, CONTRAST_PAIRS) to drive default behavior and accessibility checks."
+          ],
+          "notable_patterns": [
+            "Token-based color model: color palettes are represented as Records keyed by a fixed TOKENS tuple.",
+            "Separation of concerns: utilities for color conversion/contrast are distinct from parsing, application and persistence functions."
+          ],
+          "summary": "This module centralizes theme-related types, constants, validation, conversion and persistence utilities for the application. It defines a Theme interface and a fixed set of color token names (TOKENS) alongside builtin themes and a default theme id. The module provides low-level color utilities such as hexToRgb and luminance, and a contrast function that computes WCAG-style contrast ratios between token pairs. It also offers functions to apply a theme to runtime state, validate and parse imported JSON themes (parseTheme), and load/save custom themes from persistent storage (loadCustomThemes, saveCustomThemes).\n\nTogether these pieces enable a token-driven theming system: color tokens map to hex strings (Colors), builtin themes provide starting palettes, CONTRAST_PAIRS describes important token comparisons with target ratios, and the utility functions perform conversion, validation and IO so themes can be applied and persisted consistently.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 2061,
+        "tokens_output": 2159
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:25:02Z",
+      "model": "gpt-5-mini",
+      "source_sha": "8e92fdb8229344223aa4b4df0bd6fb0a77f7f394"
+    },
+    "src/updater.ts": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "structural",
+        "file_path": "src/updater.ts",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 57,
+            "line_start": 14,
+            "name": "startAutoUpdate",
+            "qualified_name": "startAutoUpdate",
+            "response": {
+              "parameters_summary": "isBusy is a callback that should return true when the system is currently busy; the updater will consult it to avoid performing updates while work is in progress.",
+              "purpose": "Starts an automatic update monitoring loop and provides a way to stop that monitoring. The function sets up internal scheduling and run logic (via nested functions schedule and run) to perform periodic checks while using the provided isBusy callback to decide whether to defer work.\n",
+              "returns_summary": null
+            },
+            "signature": "def startAutoUpdate(isBusy: () = > boolean) -> ():"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 25,
+            "line_start": 21,
+            "name": "schedule",
+            "qualified_name": "schedule",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Schedules an action or update to occur after a delay specified in milliseconds. The function accepts a single numeric delay and initiates scheduling behavior based on that value.\n",
+              "returns_summary": "The signature does not specify a return value, so the return behavior is not indicated."
+            },
+            "signature": "def schedule(ms: number):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": true,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 50,
+            "line_start": 27,
+            "name": "run",
+            "qualified_name": "run",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Starts and orchestrates the updater process defined in src/updater.ts. It performs the asynchronous sequence of steps needed to check for, download, and apply updates (or otherwise coordinate update-related tasks) when invoked.\n",
+              "returns_summary": null
+            },
+            "signature": "async def run():"
+          }
+        ],
+        "language": "typescript",
+        "overview": {
+          "key_responsibilities": [
+            "Provide a startAutoUpdate function that initiates automatic update monitoring.",
+            "Return a stop function from startAutoUpdate so callers can end the monitoring when needed.",
+            "Use the isDesktop import to adapt or gate update-related behavior based on the runtime environment."
+          ],
+          "notable_patterns": [
+            "Module-level function returns a function to stop or clean up work initiated by it",
+            "Environment detection via an isDesktop helper is used to influence behavior"
+          ],
+          "summary": "This module exposes a single exported function, startAutoUpdate, which begins automatic update monitoring and returns a function that can be called to stop that monitoring. The implementation imports an environment detection helper (isDesktop) from ./engines/desktop, indicating that the update monitoring behavior may differ depending on whether the code is running in a desktop environment. The file is focused on lifecycle control for an automatic update process rather than providing update logic itself.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 916,
+        "tokens_output": 1044
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:24:51Z",
+      "model": "gpt-5-mini",
+      "source_sha": "422cee97787e8593b5ee60cfabcce06f02e94e87"
+    },
+    "tests/run-web-tests.mjs": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "structural",
+        "file_path": "tests/run-web-tests.mjs",
+        "functions": [
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": true,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 33,
+            "line_start": 22,
+            "name": "server",
+            "qualified_name": "server",
+            "response": {
+              "parameters_summary": null,
+              "purpose": "Async request handler function intended to act as an HTTP server endpoint in the test runner; it receives incoming requests and sends back appropriate responses as part of running web tests in tests/run-web-tests.mjs. It coordinates request processing and response generation for those tests.\n",
+              "returns_summary": null
+            },
+            "signature": "async def server(req, res):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 77,
+            "line_start": 74,
+            "name": "check",
+            "qualified_name": "check",
+            "response": {
+              "parameters_summary": "ok is the test condition (truthy for a passing test, falsy for a failing test). label is a short string that describes the test and is used in reporting the result.",
+              "purpose": "Evaluate a single test assertion and record or report its outcome. The function takes a condition and a descriptive label, then treats the condition as the pass/fail status for that test and handles reporting or bookkeeping accordingly.\n",
+              "returns_summary": null
+            },
+            "signature": "def check(ok, label):"
+          },
+          {
+            "class_name": null,
+            "is_abstract": false,
+            "is_async": false,
+            "is_classmethod": false,
+            "is_method": false,
+            "is_property": false,
+            "is_staticmethod": false,
+            "line_end": 141,
+            "line_start": 131,
+            "name": "docs",
+            "qualified_name": "docs",
+            "response": {
+              "parameters_summary": "o is the sole parameter; its name does not indicate type or structure, so it is likely an options or data object provided to the docs function to control its behavior.",
+              "purpose": "docs is a function defined in tests/run-web-tests.mjs that accepts a single argument named o. Based on its name and location, it is intended to perform documentation-related or test-support operations using that argument, though the exact behavior is not specified by the extracted signature.\n",
+              "returns_summary": null
+            },
+            "signature": "def docs(o):"
+          }
+        ],
+        "language": "javascript",
+        "overview": {
+          "key_responsibilities": [
+            "Provide an async server function that creates and serves files over HTTP for tests to exercise.",
+            "Define a check function that automates UI interactions to validate core conversion, clearing, language selection, and settings workflows.",
+            "Define a docs function that automates documentation and legal-text flows, including opening license text and waiting for it to appear.",
+            "Use Node core APIs for reading files, inspecting filesystem state, and resolving paths to support the server and test flows."
+          ],
+          "notable_patterns": [
+            "implements async handlers (server is async)",
+            "uses Node core modules (http, fs/promises, path, url, module) for server and file operations",
+            "employs browser automation-style interactions (page.on, page.click, page.setInputFiles, page.fill, page.$eval, page.waitForSelector)"
+          ],
+          "summary": "This module implements the orchestration for running web-based tests against a local HTTP server and exercising a web application's UI flows. It exposes three top-level functions: an async server function that brings up an HTTP server and likely serves static files, a check function that drives a browser page through a set of interactions to validate application behavior, and a docs function that navigates documentation-related UI flows. The file uses Node core modules for HTTP serving, filesystem operations and path/url/module helpers to locate and read files required by the server and tests.\n\nThe test flows exercised by the module perform a number of browser-side interactions: listening for page errors, setting file input values, clicking controls for bulk conversion and clearing, selecting languages and themes, opening settings and legal dialogs, editing theme inputs including color pickers, saving theme changes, and expanding license text. These interactions indicate that the check and docs functions automate end-to-end UI scenarios against the server started by the server function while reading files from disk as needed.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 1194,
+        "tokens_output": 1472
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:24:54Z",
+      "model": "gpt-5-mini",
+      "source_sha": "e8ff92bfd920262be92da9a8f50dd1258d3dacb4"
+    },
+    "web-assets/embed.js": {
+      "description": {
+        "classes": [],
+        "extraction_quality": "structural",
+        "file_path": "web-assets/embed.js",
+        "functions": [],
+        "language": "javascript",
+        "overview": {
+          "key_responsibilities": [
+            "Locate the current <script> element and determine Ara\u00e7 base URL from the script src.",
+            "Collect optional configuration from data attributes: data-lang, data-theme, and data-height.",
+            "Create an iframe that loads index.html with appropriate query parameters and visual attributes.",
+            "Insert the iframe into the DOM either into the selector given by data-target or directly after the script tag.",
+            "Listen for postMessage events from the embedded Ara\u00e7 origin and resize the iframe height based on messages with arac === 'height'."
+          ],
+          "notable_patterns": [
+            "Reads configuration from script dataset attributes to control runtime behavior",
+            "Constructs and inserts an iframe to embed an application",
+            "Uses postMessage handshake (origin and source checks) to receive layout information and resize the iframe"
+          ],
+          "summary": "This top-level script integrates the Ara\u00e7 web application into a host HTML page by creating and inserting an iframe that loads Ara\u00e7's index.html. It reads configuration from the <script> tag that includes it: data-target to choose the container element, data-lang and data-theme to build a query string for the iframe URL, and data-height to set a minimum iframe height (default 640). The created iframe is given attributes (title, lazy loading, clipboard permission) and inline styles including width, border radius, and an initial height equal to the configured minimum.\n\nThe script also establishes a message listener to accept postMessage events from the embedded Ara\u00e7 origin; when receiving a message object with arac === 'height' and a numeric value, it adjusts the iframe height to the greater of the configured minimum and the reported height, preventing scrollbars within the iframe. If data-target is not provided or does not match an element, the iframe is inserted immediately after the <script> element that loaded this file.\n"
+        },
+        "schema_version": "2.0.0",
+        "tokens_input": 1181,
+        "tokens_output": 392
+      },
+      "extraction_quality": "structural",
+      "generated_at": "2026-12-20T12:24:45Z",
+      "model": "gpt-5-mini",
+      "source_sha": "b8aa414ea99bdc6a0794df77875ba986852a44ac"
+    }
+  },
+  "schema_version": "1.0.0"
+}

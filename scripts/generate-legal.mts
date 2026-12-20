@@ -105,9 +105,15 @@ fn += '        *) return 1 ;;\n    esac\n}\n'
 const icon = readFileSync(join(root, 'src-tauri/icons/128x128.png')).toString('base64')
 fn += `ICON_PNG_BASE64=${q(icon)}`
 const template = readFileSync(join(root, 'scripts/install.template.sh'), 'utf8')
-const sh = template.replaceAll('@VERSION@', version).replace('@STRINGS@', fn)
+// scripts/install.sh : version fixe (fichier joint à chaque publication).
+const sh = template.replaceAll('@VERSION@', version).replace('@LATEST@', '0').replace('@STRINGS@', fn)
 writeFileSync(join(root, 'scripts/install.sh'), sh)
 chmodSync(join(root, 'scripts/install.sh'), 0o755)
+// install.sh (racine) : installe toujours la dernière version publiée.
+// URL stable : https://raw.githubusercontent.com/davidharputoglu/arac/main/install.sh
+const shLatest = template.replaceAll('@VERSION@', version).replace('@LATEST@', '1').replace('@STRINGS@', fn)
+writeFileSync(join(root, 'install.sh'), shLatest)
+chmodSync(join(root, 'install.sh'), 0o755)
 
 // Raccourci des menus Linux (.deb, .rpm, AppImage) : nom « Araç » et description traduite.
 let desktop = '[Desktop Entry]\nType=Application\nName=Araç\n'
@@ -117,4 +123,4 @@ desktop += 'Keywords=convert;converter;video;audio;image;pdf;document;archive;zi
 desktop += '{{#if mime_type}}\nMimeType={{mime_type}}\n{{/if}}\n'
 writeFileSync(join(root, 'src-tauri/linux/arac.desktop'), desktop)
 
-console.log('LEGAL.md, THIRD-PARTY-NOTICES.md, license-installer.txt, install.sh, arac.desktop : OK')
+console.log('LEGAL.md, THIRD-PARTY-NOTICES.md, license-installer.txt, install.sh (scripts/ et racine), arac.desktop : OK')

@@ -9,7 +9,8 @@
  * Options (attributs du <script>) :
  *   data-target   sélecteur de l'élément qui accueille Araç (sinon : juste après le script)
  *   data-lang     langue imposée : fr, en, es, pt, it, tr, az, uz, kk, tk, ky, tt, ug
- *   data-theme    thème : turquoise, noir, sombre, clair
+ *   data-theme    thème : turquoise, noir, sombre, clair, aigue-marine, emeraude,
+ *                 ambre, rubis, violet, ocean, foret, sable
  *   data-height   hauteur minimale en pixels (par défaut 640)
  *
  * Licence : GNU GPL v3 ou ultérieure — © 2026 David HARPUTOGLU

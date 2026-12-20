@@ -7,17 +7,37 @@
 #
 # Utilisation :
 #   bash Arac_0.1_install.sh
+#   curl -L https://raw.githubusercontent.com/davidharputoglu/arac/main/install.sh | bash
 # Options (installation sans questions) :
 #   --lang fr|en|es|pt|it|tr|az|uz|kk|tk|ky|tt|ug
 #   --format deb|rpm|appimage    --dir DOSSIER (AppImage)
 #   --docs yes|no                --accept (accepte la licence)
+# Avec un script téléchargé par curl : curl -L … | bash -s -- --lang fr --accept
+# ARAC_VERSION=0.2 choisit une version précise.
 # Si les fichiers .deb/.rpm/.AppImage sont à côté du script, ils sont utilisés
 # sans rien télécharger.
 
 set -euo pipefail
 
-ARAC_VERSION="0.1"
 REPO="davidharputoglu/arac"
+DEFAULT_VERSION="0.1"
+# 1 = le script cherche la dernière version publiée (fichier install.sh du dépôt).
+ARAC_LATEST=0
+if [ -n "${ARAC_VERSION:-}" ]; then
+    : # version choisie par l'utilisateur
+elif [ "$ARAC_LATEST" = 1 ]; then
+    ARAC_VERSION="$DEFAULT_VERSION"
+    LATEST_URL="$(curl -fsSLI -o /dev/null -w '%{url_effective}' "https://github.com/$REPO/releases/latest" 2>/dev/null || true)"
+    if [ -z "$LATEST_URL" ] && command -v wget >/dev/null 2>&1; then
+        LATEST_URL="$(wget --spider --server-response -O /dev/null "https://github.com/$REPO/releases/latest" 2>&1 | awk '/^ *Location:/{u=$2} END{print u}' || true)"
+    fi
+    # …/releases/tag/v0.2 → 0.2 (un brouillon n'a pas de page /tag/).
+    case "$LATEST_URL" in
+        */releases/tag/v*) ARAC_VERSION="${LATEST_URL##*/v}" ;;
+    esac
+else
+    ARAC_VERSION="$DEFAULT_VERSION"
+fi
 BASE_URL="${ARAC_BASE_URL:-https://github.com/$REPO/releases/download/v$ARAC_VERSION}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" 2>/dev/null && pwd || pwd)"
 
@@ -29,7 +49,15 @@ while [ $# -gt 0 ]; do
         --dir) OPT_DIR="${2:-}"; shift 2 ;;
         --docs) OPT_DOCS="${2:-}"; shift 2 ;;
         --accept) OPT_ACCEPT=1; shift ;;
-        -h|--help) sed -n '2,16p' "$0"; exit 0 ;;
+        -h|--help)
+            printf '%s\n' \
+                "Araç — installateur Linux / Linux installer" \
+                "  bash Arac_0.1_install.sh [options]" \
+                "  curl -L https://raw.githubusercontent.com/davidharputoglu/arac/main/install.sh | bash -s -- [options]" \
+                "Options : --lang fr|en|es|pt|it|tr|az|uz|kk|tk|ky|tt|ug" \
+                "          --format deb|rpm|appimage|source  --dir DOSSIER (AppImage)" \
+                "          --docs yes|no  --accept"
+            exit 0 ;;
         *) echo "Option inconnue / unknown option: $1" >&2; exit 2 ;;
     esac
 done
@@ -50,6 +78,12 @@ load_strings() {
             T_fmtRpm='Paquet .rpm (recommandé : intégration complète au système)'
             T_fmtAppImage='AppImage (portable, sans droits administrateur)'
             T_cancel='Annuler'
+            T_fmtSource='Code source (compilation sur cet ordinateur)'
+            T_sourceDeps='Installation des outils nécessaires à la compilation (Node.js, Rust, bibliothèques)…'
+            T_sourceDepsManual='Certaines dépendances système n’ont pas pu être installées ; la compilation peut échouer.'
+            T_sourceBuilding='Compilation d’Araç depuis le code source (cela peut prendre plusieurs minutes)…'
+            T_sourceNeedNode='Node.js et npm sont nécessaires. Installez-les, puis relancez l’installateur.'
+            T_sourceFailed='La compilation depuis le code source a échoué.'
             T_choice='Votre choix'
             T_invalid='Choix invalide.'
             T_appimageDir='Dossier où placer l’AppImage'
@@ -84,6 +118,12 @@ load_strings() {
             T_fmtRpm='.rpm package (recommended: full system integration)'
             T_fmtAppImage='AppImage (portable, no administrator rights)'
             T_cancel='Cancel'
+            T_fmtSource='Source code (build on this computer)'
+            T_sourceDeps='Installing build tools (Node.js, Rust, libraries)…'
+            T_sourceDepsManual='Some system dependencies could not be installed; the build may fail.'
+            T_sourceBuilding='Building Araç from source code (this can take several minutes)…'
+            T_sourceNeedNode='Node.js and npm are required. Install them, then run the installer again.'
+            T_sourceFailed='Building from source code failed.'
             T_choice='Your choice'
             T_invalid='Invalid choice.'
             T_appimageDir='Folder for the AppImage'
@@ -118,6 +158,12 @@ load_strings() {
             T_fmtRpm='Paquete .rpm (recomendado: integración completa en el sistema)'
             T_fmtAppImage='AppImage (portátil, sin permisos de administrador)'
             T_cancel='Cancelar'
+            T_fmtSource='Código fuente (compilación en este ordenador)'
+            T_sourceDeps='Instalando las herramientas de compilación (Node.js, Rust, bibliotecas)…'
+            T_sourceDepsManual='No se pudieron instalar algunas dependencias del sistema; la compilación puede fallar.'
+            T_sourceBuilding='Compilando Araç desde el código fuente (puede tardar varios minutos)…'
+            T_sourceNeedNode='Se necesitan Node.js y npm. Instálalos y vuelve a ejecutar el instalador.'
+            T_sourceFailed='La compilación desde el código fuente ha fallado.'
             T_choice='Tu elección'
             T_invalid='Opción no válida.'
             T_appimageDir='Carpeta para la AppImage'
@@ -152,6 +198,12 @@ load_strings() {
             T_fmtRpm='Pacote .rpm (recomendado: integração completa no sistema)'
             T_fmtAppImage='AppImage (portátil, sem direitos de administrador)'
             T_cancel='Cancelar'
+            T_fmtSource='Código-fonte (compilação neste computador)'
+            T_sourceDeps='A instalar as ferramentas de compilação (Node.js, Rust, bibliotecas)…'
+            T_sourceDepsManual='Algumas dependências do sistema não puderam ser instaladas; a compilação pode falhar.'
+            T_sourceBuilding='A compilar o Araç a partir do código-fonte (pode demorar vários minutos)…'
+            T_sourceNeedNode='O Node.js e o npm são necessários. Instale-os e execute o instalador novamente.'
+            T_sourceFailed='A compilação a partir do código-fonte falhou.'
             T_choice='A sua escolha'
             T_invalid='Escolha inválida.'
             T_appimageDir='Pasta para a AppImage'
@@ -186,6 +238,12 @@ load_strings() {
             T_fmtRpm='Pacchetto .rpm (consigliato: integrazione completa nel sistema)'
             T_fmtAppImage='AppImage (portatile, senza diritti di amministratore)'
             T_cancel='Annulla'
+            T_fmtSource='Codice sorgente (compilazione su questo computer)'
+            T_sourceDeps='Installazione degli strumenti di compilazione (Node.js, Rust, librerie)…'
+            T_sourceDepsManual='Alcune dipendenze di sistema non sono state installate; la compilazione potrebbe fallire.'
+            T_sourceBuilding='Compilazione di Araç dal codice sorgente (può richiedere diversi minuti)…'
+            T_sourceNeedNode='Servono Node.js e npm. Installali e avvia di nuovo l’installatore.'
+            T_sourceFailed='Compilazione dal codice sorgente non riuscita.'
             T_choice='La tua scelta'
             T_invalid='Scelta non valida.'
             T_appimageDir='Cartella per l’AppImage'
@@ -220,6 +278,12 @@ load_strings() {
             T_fmtRpm='.rpm paketi (önerilir: sisteme tam entegrasyon)'
             T_fmtAppImage='AppImage (taşınabilir, yönetici yetkisi gerekmez)'
             T_cancel='İptal'
+            T_fmtSource='Kaynak kodu (bu bilgisayarda derleme)'
+            T_sourceDeps='Derleme araçları kuruluyor (Node.js, Rust, kütüphaneler)…'
+            T_sourceDepsManual='Bazı sistem bağımlılıkları kurulamadı; derleme başarısız olabilir.'
+            T_sourceBuilding='Araç kaynak koddan derleniyor (birkaç dakika sürebilir)…'
+            T_sourceNeedNode='Node.js ve npm gerekli. Bunları kurun ve yükleyiciyi yeniden çalıştırın.'
+            T_sourceFailed='Kaynak koddan derleme başarısız oldu.'
             T_choice='Seçiminiz'
             T_invalid='Geçersiz seçim.'
             T_appimageDir='AppImage klasörü'
@@ -254,6 +318,12 @@ load_strings() {
             T_fmtRpm='.rpm paketi (tövsiyə olunur: sistemə tam inteqrasiya)'
             T_fmtAppImage='AppImage (portativ, administrator hüquqları tələb olunmur)'
             T_cancel='Ləğv et'
+            T_fmtSource='Mənbə kodu (bu kompüterdə tərtib)'
+            T_sourceDeps='Tərtib alətləri quraşdırılır (Node.js, Rust, kitabxanalar)…'
+            T_sourceDepsManual='Bəzi sistem asılılıqları quraşdırılmadı; tərtib uğursuz ola bilər.'
+            T_sourceBuilding='Araç mənbə kodundan tərtib edilir (bir neçə dəqiqə çəkə bilər)…'
+            T_sourceNeedNode='Node.js və npm tələb olunur. Onları quraşdırın və quraşdırıcını yenidən işə salın.'
+            T_sourceFailed='Mənbə kodundan tərtib alınmadı.'
             T_choice='Seçiminiz'
             T_invalid='Yanlış seçim.'
             T_appimageDir='AppImage üçün qovluq'
@@ -288,6 +358,12 @@ load_strings() {
             T_fmtRpm='.rpm paketi (tavsiya etiladi: tizimga toʻliq integratsiya)'
             T_fmtAppImage='AppImage (koʻchma, administrator huquqlari shart emas)'
             T_cancel='Bekor qilish'
+            T_fmtSource='Manba kodi (shu kompyuterda yigʻish)'
+            T_sourceDeps='Yigʻish vositalari oʻrnatilmoqda (Node.js, Rust, kutubxonalar)…'
+            T_sourceDepsManual='Baʼzi tizim bogʻliqliklari oʻrnatilmadi; yigʻish muvaffaqiyatsiz boʻlishi mumkin.'
+            T_sourceBuilding='Araç manba kodidan yigʻilmoqda (bir necha daqiqa vaqt olishi mumkin)…'
+            T_sourceNeedNode='Node.js va npm kerak. Ularni oʻrnatib, oʻrnatuvchini qayta ishga tushiring.'
+            T_sourceFailed='Manba kodidan yigʻish muvaffaqiyatsiz tugadi.'
             T_choice='Tanlovingiz'
             T_invalid='Notoʻgʻri tanlov.'
             T_appimageDir='AppImage uchun jild'
@@ -322,6 +398,12 @@ load_strings() {
             T_fmtRpm='.rpm бумасы (ұсынылады: жүйеге толық біріктіру)'
             T_fmtAppImage='AppImage (тасымалы, әкімші құқықтары қажет емес)'
             T_cancel='Бас тарту'
+            T_fmtSource='Бастапқы код (осы компьютерде құрастыру)'
+            T_sourceDeps='Құрастыру құралдары орнатылуда (Node.js, Rust, кітапханалар)…'
+            T_sourceDepsManual='Кейбір жүйелік тәуелділіктер орнатылмады; құрастыру сәтсіз болуы мүмкін.'
+            T_sourceBuilding='Araç бастапқы кодтан құрастырылуда (бірнеше минут алуы мүмкін)…'
+            T_sourceNeedNode='Node.js және npm қажет. Оларды орнатып, орнатушыны қайта іске қосыңыз.'
+            T_sourceFailed='Бастапқы кодтан құрастыру сәтсіз аяқталды.'
             T_choice='Таңдауыңыз'
             T_invalid='Қате таңдау.'
             T_appimageDir='AppImage бумасы'
@@ -356,6 +438,12 @@ load_strings() {
             T_fmtRpm='.rpm paketi (maslahat berilýär: ulgama doly birleşdirmek)'
             T_fmtAppImage='AppImage (göçme, administrator hukuklary gerek däl)'
             T_cancel='Ýatyr'
+            T_fmtSource='Çeşme kody (şu kompýuterde gurmak)'
+            T_sourceDeps='Gurmak gurallary gurnalýar (Node.js, Rust, kitaphanalar)…'
+            T_sourceDepsManual='Käbir ulgam baglylyklary gurnalyp bilmedi; gurmak başa barmazlygy mümkin.'
+            T_sourceBuilding='Araç çeşme kodundan gurnalýar (birnäçe minut alyp biler)…'
+            T_sourceNeedNode='Node.js we npm gerek. Olary gurup, gurnaýjyny täzeden işlediň.'
+            T_sourceFailed='Çeşme kodundan gurmak başa barmady.'
             T_choice='Saýlawyňyz'
             T_invalid='Nädogry saýlaw.'
             T_appimageDir='AppImage üçin bukja'
@@ -390,6 +478,12 @@ load_strings() {
             T_fmtRpm='.rpm пакети (сунушталат: системага толук бириктирүү)'
             T_fmtAppImage='AppImage (көчмө, администратор укуктары керек эмес)'
             T_cancel='Жокко чыгаруу'
+            T_fmtSource='Булак код (ушул компьютерде түзүү)'
+            T_sourceDeps='Түзүү куралдары орнотулууда (Node.js, Rust, китепканалар)…'
+            T_sourceDepsManual='Айрым система көз карандылыктары орнотулган жок; түзүү ишке ашпашы мүмкүн.'
+            T_sourceBuilding='Araç булак коддон түзүлүүдө (бир нече мүнөткө созулушу мүмкүн)…'
+            T_sourceNeedNode='Node.js жана npm керек. Аларды орнотуп, орноткучту кайра иштетиңиз.'
+            T_sourceFailed='Булак коддон түзүү ишке ашкан жок.'
             T_choice='Тандооңуз'
             T_invalid='Туура эмес тандоо.'
             T_appimageDir='AppImage үчүн папка'
@@ -424,6 +518,12 @@ load_strings() {
             T_fmtRpm='.rpm пакеты (тәкъдим ителә: системага тулы кушылу)'
             T_fmtAppImage='AppImage (күчмә, администратор хокуклары кирәкми)'
             T_cancel='Баш тарту'
+            T_fmtSource='Чыганак код (бу компьютердә төзү)'
+            T_sourceDeps='Төзү кораллары урнаштырыла (Node.js, Rust, китапханәләр)…'
+            T_sourceDepsManual='Кайбер система бәйлелекләре урнаштырылмады; төзү уңышсыз булырга мөмкин.'
+            T_sourceBuilding='Araç чыганак кодтан төзелә (берничә минут алырга мөмкин)…'
+            T_sourceNeedNode='Node.js һәм npm кирәк. Аларны урнаштырып, урнаштыргычны кабат эшләтегез.'
+            T_sourceFailed='Чыганак кодтан төзү барып чыкмады.'
             T_choice='Сайлавыгыз'
             T_invalid='Дөрес булмаган сайлау.'
             T_appimageDir='AppImage өчен папка'
@@ -458,6 +558,12 @@ load_strings() {
             T_fmtRpm='.rpm بوغچىسى (تەۋسىيە: سىستېمىغا تولۇق بىرلەشتۈرۈش)'
             T_fmtAppImage='AppImage (يۆتكىلىشچان، باشقۇرغۇچى ھوقۇقى كەتمەيدۇ)'
             T_cancel='بىكار قىلىش'
+            T_fmtSource='مەنبە كودى (بۇ كومپيۇتېردا ياساش)'
+            T_sourceDeps='ياساش قوراللىرى قاچىلىنىۋاتىدۇ (Node.js، Rust، كۇتۇپخانىلار)…'
+            T_sourceDepsManual='بەزى سىستېما باغلىقلىرى قاچىلانمىدى؛ ياساش مەغلۇپ بولۇشى مۇمكىن.'
+            T_sourceBuilding='Araç مەنبە كودىدىن ياسىلىۋاتىدۇ (بىر قانچە مىنۇت ۋاقىت كېتىشى مۇمكىن)…'
+            T_sourceNeedNode='Node.js ۋە npm كېرەك. ئۇلارنى قاچىلاپ، قاچىلىغۇچنى قايتا قوزغىتىڭ.'
+            T_sourceFailed='مەنبە كودىدىن ياساش مەغلۇپ بولدى.'
             T_choice='تاللىشىڭىز'
             T_invalid='خاتا تاللاش.'
             T_appimageDir='AppImage قىسقۇچى'
@@ -579,26 +685,36 @@ fi
 # 4. Format d'installation selon la distribution ----------------------------
 FORMATS=()
 case "$FAMILY" in
-    debian) FORMATS=(deb appimage) ;;
-    rpm) FORMATS=(rpm appimage) ;;
-    *) FORMATS=(appimage) ;;
+    debian) FORMATS=(deb appimage source) ;;
+    rpm) FORMATS=(rpm appimage source) ;;
+    *) FORMATS=(appimage source) ;;
 esac
 FORMAT="$OPT_FORMAT"
 if [ -z "$FORMAT" ]; then
     labels=()
     for f in "${FORMATS[@]}"; do
-        case "$f" in deb) labels+=("$(t fmtDeb)") ;; rpm) labels+=("$(t fmtRpm)") ;; appimage) labels+=("$(t fmtAppImage)") ;; esac
+        case "$f" in
+            deb) labels+=("$(t fmtDeb)") ;;
+            rpm) labels+=("$(t fmtRpm)") ;;
+            appimage) labels+=("$(t fmtAppImage)") ;;
+            source) labels+=("$(t fmtSource)") ;;
+        esac
     done
     labels+=("$(t cancel)")
     menu "$(t chooseFormat)" "${labels[@]}"
     [ "$CHOICE" -le "${#FORMATS[@]}" ] || { echo "$(t cancelled)"; exit 0; }
     FORMAT="${FORMATS[$((CHOICE - 1))]}"
 fi
+case " ${FORMATS[*]} " in
+    *" $FORMAT "*) ;;
+    *) fail "$(t invalid)" ;;
+esac
 
 case "$FORMAT" in
     deb) FILE="Arac_${ARAC_VERSION}_linux_${ARCH}.deb" ;;
     rpm) FILE="Arac_${ARAC_VERSION}_linux_${ARCH}.rpm" ;;
     appimage) FILE="Arac_${ARAC_VERSION}_linux_${ARCH}.AppImage" ;;
+    source) FILE="Arac_${ARAC_VERSION}_source.tar.gz" ;;
     *) fail "$(t invalid)" ;;
 esac
 
@@ -624,8 +740,42 @@ else
 fi
 
 # 6. Installation -------------------------------------------------------------
+# Installe un fichier AppImage pour l'utilisateur (menu des applications compris).
+install_appimage() {
+    local SRC_FILE="$1"
+    DEST="${OPT_DIR:-}"
+    if [ -z "$DEST" ]; then
+        echo
+        printf '%s [%s]: ' "$(t appimageDir)" "$HOME/Applications"
+        DEST="$(ask)"
+        DEST="${DEST:-$HOME/Applications}"
+    fi
+    DEST="${DEST/#\~/$HOME}"
+    mkdir -p "$DEST"
+    TARGET="$DEST/Arac.AppImage"
+    cp "$SRC_FILE" "$TARGET"
+    chmod +x "$TARGET"
+    # Sans FUSE 2, l'AppImage se lance en se décompressant d'abord.
+    EXEC="\"$TARGET\""
+    if ! { ldconfig -p 2>/dev/null | grep -q 'libfuse.so.2'; }; then EXEC="env APPIMAGE_EXTRACT_AND_RUN=1 \"$TARGET\""; fi
+    ICON_DIR="$HOME/.local/share/icons/hicolor/128x128/apps"
+    mkdir -p "$ICON_DIR" "$HOME/.local/share/applications"
+    printf '%s' "$ICON_PNG_BASE64" | base64 -d > "$ICON_DIR/arac.png"
+    cat > "$HOME/.local/share/applications/arac.desktop" <<DESKTOP
+[Desktop Entry]
+Type=Application
+Name=Araç
+Comment=Convertisseur universel de fichiers
+Exec=$EXEC %F
+Icon=arac
+Terminal=false
+Categories=Utility;AudioVideo;Office;
+DESKTOP
+    command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$HOME/.local/share/applications" >/dev/null 2>&1 || true
+}
+
 info "$(t installing)"
-[ -n "$SUDO" ] && [ "$FORMAT" != appimage ] && info "$(t needSudo)"
+[ -n "$SUDO" ] && [ "$FORMAT" != appimage ] && [ "$FORMAT" != source ] && info "$(t needSudo)"
 case "$FORMAT" in
     deb)
         if command -v apt-get >/dev/null 2>&1; then
@@ -642,35 +792,58 @@ case "$FORMAT" in
         fi
         ;;
     appimage)
-        DEST="$OPT_DIR"
-        if [ -z "$DEST" ]; then
-            echo
-            printf '%s [%s]: ' "$(t appimageDir)" "$HOME/Applications"
-            DEST="$(ask)"
-            DEST="${DEST:-$HOME/Applications}"
+        install_appimage "$PKG"
+        ;;
+    source)
+        # Compilation sur place : outils système, Node.js, Rust, puis Tauri.
+        info "$(t sourceDeps)"
+        case "$FAMILY" in
+            debian)
+                $SUDO apt-get update -qq || true
+                $SUDO apt-get install -y --no-install-recommends build-essential curl ca-certificates file libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf nodejs npm || info "$(t sourceDepsManual)"
+                ;;
+            rpm)
+                if command -v dnf >/dev/null 2>&1; then
+                    $SUDO dnf install -y gcc gcc-c++ make curl ca-certificates file webkit2gtk4.1-devel libappindicator-gtk3-devel librsvg2-devel patchelf nodejs npm || info "$(t sourceDepsManual)"
+                elif command -v zypper >/dev/null 2>&1; then
+                    $SUDO zypper --non-interactive install gcc gcc-c++ make curl ca-certificates file webkit2gtk4.1-devel libappindicator3-devel librsvg2-devel patchelf nodejs npm || info "$(t sourceDepsManual)"
+                elif command -v yum >/dev/null 2>&1; then
+                    $SUDO yum install -y gcc gcc-c++ make curl ca-certificates file webkit2gtk4.1-devel libappindicator-gtk3-devel librsvg2-devel patchelf nodejs npm || info "$(t sourceDepsManual)"
+                fi
+                ;;
+            arch)
+                $SUDO pacman -S --needed --noconfirm base-devel curl file webkit2gtk-4.1 libappindicator-gtk3 librsvg patchelf nodejs npm || info "$(t sourceDepsManual)"
+                ;;
+        esac
+        command -v npm >/dev/null 2>&1 && command -v node >/dev/null 2>&1 || fail "$(t sourceNeedNode)"
+        RUST_OK=0
+        if command -v rustc >/dev/null 2>&1; then
+            RV="$(rustc --version 2>/dev/null | awk '{print $2}')"
+            if [ -n "$RV" ] && [ "$(printf '%s\n' 1.77 "$RV" | sort -V | head -1)" = "1.77" ]; then RUST_OK=1; fi
         fi
-        DEST="${DEST/#\~/$HOME}"
-        mkdir -p "$DEST"
-        TARGET="$DEST/Arac.AppImage"
-        cp "$PKG" "$TARGET"
-        chmod +x "$TARGET"
-        # Sans FUSE 2, l'AppImage se lance en se décompressant d'abord.
-        EXEC="\"$TARGET\""
-        if ! { ldconfig -p 2>/dev/null | grep -q 'libfuse.so.2'; }; then EXEC="env APPIMAGE_EXTRACT_AND_RUN=1 \"$TARGET\""; fi
-        ICON_DIR="$HOME/.local/share/icons/hicolor/128x128/apps"
-        mkdir -p "$ICON_DIR" "$HOME/.local/share/applications"
-        printf '%s' "$ICON_PNG_BASE64" | base64 -d > "$ICON_DIR/arac.png"
-        cat > "$HOME/.local/share/applications/arac.desktop" <<DESKTOP
-[Desktop Entry]
-Type=Application
-Name=Araç
-Comment=Convertisseur universel de fichiers
-Exec=$EXEC %F
-Icon=arac
-Terminal=false
-Categories=Utility;AudioVideo;Office;
-DESKTOP
-        command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$HOME/.local/share/applications" >/dev/null 2>&1 || true
+        if [ "$RUST_OK" != 1 ]; then
+            export PATH="$HOME/.cargo/bin:$PATH"
+            if ! command -v rustup >/dev/null 2>&1; then
+                info "$(t installing) Rust…"
+                curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable || fail "$(t sourceFailed)"
+            fi
+            rustup default stable >/dev/null 2>&1 || true
+            command -v cargo >/dev/null 2>&1 || fail "$(t sourceFailed)"
+        fi
+        tar -xzf "$PKG" -C "$WORK" || fail "$(t sourceFailed)"
+        SRC_DIR="$(find "$WORK" -mindepth 1 -maxdepth 1 -type d | head -1)"
+        [ -n "$SRC_DIR" ] || fail "$(t sourceFailed)"
+        info "$(t sourceBuilding)"
+        printf '%s' '{"bundle":{"createUpdaterArtifacts":false}}' > "$WORK/no-updater.json"
+        (
+            cd "$SRC_DIR" \
+            && npm ci --no-audit --no-fund \
+            && bash scripts/prepare-linux.sh "$ARCH" \
+            && npx tauri build --bundles appimage --config "$WORK/no-updater.json"
+        ) || fail "$(t sourceFailed)"
+        BUILT="$(find "$SRC_DIR/src-tauri/target" -path '*/bundle/appimage/*.AppImage' -type f 2>/dev/null | head -1)"
+        [ -n "$BUILT" ] || fail "$(t sourceFailed)"
+        install_appimage "$BUILT"
         ;;
 esac
 
@@ -707,4 +880,4 @@ mkdir -p "$CONF"
 printf '%s' "$LANG_CODE" > "$CONF/install-language"
 
 echo
-if [ "$FORMAT" = appimage ]; then bold "$(t doneAppImage path "$TARGET")"; else bold "$(t done)"; fi
+if [ -n "${TARGET:-}" ]; then bold "$(t doneAppImage path "$TARGET")"; else bold "$(t done)"; fi
