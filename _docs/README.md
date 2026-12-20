@@ -2,7 +2,7 @@
 
 Welcome to the complete documentation for this repository. This documentation is automatically generated and maintained by Woden Docbot.
 
-![Files Documented: 29](https://img.shields.io/badge/Files_Documented-29-blue) ![Coverage: 40%](https://img.shields.io/badge/Coverage-40%-orange) ![Last Updated: 2026-12-20](https://img.shields.io/badge/Last_Updated-2026--12--20-gray)
+![Files Documented: 44](https://img.shields.io/badge/Files_Documented-44-blue) ![Coverage: 61%](https://img.shields.io/badge/Coverage-61%-yellow) ![Last Updated: 2026-12-20](https://img.shields.io/badge/Last_Updated-2026--12--20-gray)
 
 ## 🔗 Quick Links
 
@@ -15,35 +15,35 @@ Welcome to the complete documentation for this repository. This documentation is
 
 ## Overview
 
-**Languages and tools:** CSS, Cargo, HTML, JSX, JavaScript, Node.js, PowerShell, React, Rust, Shell, Tailwind CSS, TypeScript, Vite, npm
+**Languages and tools:** CSS, Cargo, Docker, Docker Compose, HTML, JSX, JavaScript, Node.js, PowerShell, React, Rust, Shell, Tailwind CSS, TypeScript, Vite, npm
 
 ## 📑 Documentation Sections
 
 ### [scripts](./scripts/README.md)
-Holds platform and CI scripting used to build, install, and produce release artifacts for the project on Linux and to generate runtime metadata.
+Collection of executable scripts and small utilities used for building, installing, and assembling release metadata for Linux-targeted releases and CI automation.
 
 
-The scripts directory contains command-line scripts used by development, CI, and installation processes.
+This directory contains shell- and Node.js-based scripts that support building, packaging, and installing the project for Linux, plus a small metadata assembler used to produce a latest.json release descriptor.
 
 ![Files: 4](https://img.shields.io/badge/Files-4-blue)
 
 ### [src](./src/README.md)
-Houses the application's front-end source code: main React entry components, theme utilities, and runtime helpers together with UI components and i18n wiring used to build the app UI.
+Houses the application's front-end source code: core React entry UI, theming and version metadata, and runtime helpers for updates and internationalization wiring.
 
 
-The src directory contains the primary client-side code for the application.
+The src directory contains the application's primary front-end source files and supporting runtime modules.
 
-![Files: 3](https://img.shields.io/badge/Files-3-blue)
+![Files: 4](https://img.shields.io/badge/Files-4-blue)
 
 ### [src-tauri](./src-tauri/README.md)
 Holds the Tauri-native side of the application: Rust source, build configuration, packaging metadata, and platform-specific resources used by the Tauri runtime.
 
-
 The src-tauri directory contains the native side of the Tauri application: top-level build and configuration files (for example Cargo.toml, Cargo.lock, build.rs, release-linux.json, release-windows.json, and tauri.conf.json) alongside Rust source and platform/resource subdirectories.
+
+![Files: 1](https://img.shields.io/badge/Files-1-blue)
 
 ### [tests](./tests/README.md)
 Contains test orchestration code and supporting test assets used to run automated tests against the application, focusing on web-based test flows and related fixtures.
-
 
 The tests directory centralizes code and assets used to execute automated test suites for the project.
 
@@ -51,7 +51,6 @@ The tests directory centralizes code and assets used to execute automated test s
 
 ### [web-assets](./web-assets/README.md)
 Holds static web assets and integration scripts used to embed and deliver the Araç web application into a host HTML page.
-
 
 This directory contains the static client-side assets required to integrate the Araç web application into a host environment.
 
@@ -65,9 +64,9 @@ This directory contains the static client-side assets required to integrate the 
 
 ## 📊 Documentation Statistics
 
-- **Files Documented**: 29
+- **Files Documented**: 44
 - **Directories**: 10
-- **Coverage**: 40%
+- **Coverage**: 61%
 - **Eligible Source Files**: 72
 - **Last Updated**: 2026-12-20
 

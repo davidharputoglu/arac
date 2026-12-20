@@ -1,4 +1,4 @@
-<!-- METADATA: {"source_path": "install.sh", "source_sha": "8a04ee064ccc5724aeb313f077f43510e57dd246", "extraction_quality": "raw_source", "model": "gpt-5-mini", "generated_at": "2026-12-20T12:24:17Z", "doc_type": "file"} -->
+<!-- METADATA: {"source_path": "install.sh", "source_sha": "1fffa03f7245780d7f14bcb84fd58646ce28f111", "extraction_quality": "raw_source", "model": "gpt-5-mini", "generated_at": "2026-12-20T13:34:49Z", "doc_type": "file"} -->
 <details>
 <summary>Documentation Metadata (click to expand)</summary>
 
@@ -6,10 +6,10 @@
 {
   "doc_type": "file_overview",
   "file_path": "install.sh",
-  "source_hash": "786f9a3a727491eee382dc16816e3d6dee977ad9961d52924038306730e71ab2",
-  "last_updated": "2026-12-20T12:23:37.549303+00:00",
-  "git_sha": "8a04ee064ccc5724aeb313f077f43510e57dd246",
-  "tokens_used": 2915,
+  "source_hash": "421233d8769f1dee563fc40ad8acf8eea098e9793eee9af85bd1a29992468929",
+  "last_updated": "2026-12-20T13:34:47.779682+00:00",
+  "git_sha": "1fffa03f7245780d7f14bcb84fd58646ce28f111",
+  "tokens_used": 2919,
   "complexity_score": 6,
   "estimated_review_time_minutes": 44,
   "external_dependencies": []
@@ -40,7 +40,9 @@
 
 ## Overview
 
-This Bash script is an interactive installer for the Araç application on Linux. It determines which version to install (reading ARAC_VERSION if set or probing the GitHub releases/latest redirect), constructs download URLs, and parses command-line options for language, package format (.deb, .rpm, AppImage, or source), installation directory for AppImage, documentation conversion support, and automatic acceptance of the license. The script uses strict shell options (set -euo pipefail), locates its own directory, and contains localized user-facing text via a load_strings function that supplies strings for multiple languages (French and English shown in the excerpt). It also includes logic to detect available download tools (curl or wget), to present license and installation choices, and to fall back to local artifact files if present alongside the script.
+install.sh is a POSIX-style Bash installer script for the Araç application that automates detecting a Linux system, selecting an installation format, downloading release artifacts from GitHub, and performing the chosen installation steps. The script sets strict error handling (set -euo pipefail), determines a release version (either from an environment variable or by resolving the repository's latest release URL), computes release asset URLs, and discovers the script directory. It parses command-line options for language, installation format, AppImage directory, documentation installation and license acceptance, and provides a help message explaining supported flags and usage patterns.
+
+The script embeds a localization system via a load_strings function that selects language-specific user-facing messages (French and English shown) for prompts, progress messages, legal text and error conditions. It supports multiple install formats (.deb, .rpm, AppImage, source), optional document-conversion support (LibreOffice), and handles downloader availability (curl/wget) and user interaction flows including license acceptance and silent/noninteractive modes.
 
 ## Dependencies
 
@@ -52,20 +54,20 @@ This file is at the root of the repository. View the [directory index](./README.
 
 ## Architecture Notes
 
-- Uses strict Bash safety flags: set -euo pipefail
-- Parses CLI arguments with a while/case loop and supports long options and --help
-- Implements localization by loading language-specific strings in a load_strings function
-- Resolves latest release by following GitHub releases/latest redirect and extracting version from tag
-- Detects presence of external downloaders (curl, wget) and falls back to local artifacts if present
+- strict Bash safety flags (set -euo pipefail)
+- manual CLI parsing using a while loop and case statement
+- language localization via a load_strings function with per-language message sets
+- resolving latest GitHub release URL to derive a release version
+- support for both curl and wget as downloaders
 - Documentation generated from raw source — no structural extractor was available for this language; descriptions may be less reliable.
 
 ## Maintenance Notes
 
-- Decide which Araç release version to install by checking ARAC_VERSION or resolving the GitHub releases/latest URL and extracting the tag.
-- Prepare base download URL and script runtime context, including determining the script directory and enabling strict shell error handling.
-- Parse command-line options (--lang, --format, --dir, --docs, --accept, -h/--help) to control language, install format, AppImage destination, documentation conversion, and license acceptance.
-- Provide localized user-interface strings through a load_strings function to support multiple languages and present prompts, status messages, and license/legal text.
-- Detect available download utilities (curl or wget), handle help output, and report errors for unknown options or missing tools.
+- Determine which Araç version to install, preferring ARAC_VERSION when set or resolving the repository’s latest release page when allowed.
+- Parse and validate command-line options (--lang, --format, --dir, --docs, --accept) and expose a help message for usage.
+- Build base URLs and local paths needed to fetch release artifacts and compute the script directory for relative file detection.
+- Provide localized user-facing strings through load_strings for prompts, status messages, legal text and error messages.
+- Coordinate downloader choice and installation flow for multiple distribution formats including .deb, .rpm, AppImage and source builds.
 
 ---
 
