@@ -134,11 +134,13 @@ check(opts.find((o) => o.v === 'zip')?.d === false, 'Word : compression ZIP poss
 
 // 4. Les 13 langues : aucun texte manquant, arabe de droite à gauche pour l'ouïghour.
 for (const code of ['fr', 'en', 'es', 'pt', 'it', 'tr', 'az', 'uz', 'kk', 'tk', 'ky', 'tt', 'ug']) {
-    await page.selectOption('[data-testid=language-select]', code)
+    await page.click('[data-testid=language-select]')
+    await page.click(`[data-testid=language-option-${code}]`)
     const info = await page.evaluate(() => ({ lang: document.documentElement.lang, dir: document.documentElement.dir, text: document.body.innerText }))
     check(info.lang === code && info.dir === (code === 'ug' ? 'rtl' : 'ltr') && !/\b(hero|drop|err|stage|tok|legal)[A-Z]\w+/.test(info.text), `langue ${code}`)
 }
-await page.selectOption('[data-testid=language-select]', 'fr')
+await page.click('[data-testid=language-select]')
+await page.click('[data-testid=language-option-fr]')
 
 // 5. Thèmes : changement, création d'un thème personnel, conservation après rechargement.
 await page.click('[data-testid=open-settings]')

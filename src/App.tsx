@@ -1,20 +1,20 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import { CircleCheck, CircleHelp, Download, Info, Languages, LoaderCircle, Settings as SettingsIcon, TriangleAlert, Trash2, FolderOutput, Square } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { CircleCheck, CircleHelp, Download, Info, LoaderCircle, Settings as SettingsIcon, TriangleAlert, Trash2, FolderOutput, Square } from 'lucide-react'
 import { Dropzone } from './components/Dropzone'
 import { FileRow } from './components/FileRow'
 import { HelpModal } from './components/HelpModal'
 import { SettingsModal } from './components/SettingsModal'
 import { LegalModal } from './components/LegalModal'
-import { Select } from './components/Select'
+import { LanguageSelect } from './components/LanguageSelect'
 import { AUTHOR, AUTHOR_EMAIL, ExternalLink } from './components/Credit'
 import { useJobs } from './hooks/useJobs'
 import { useI18n } from './i18n'
-import { LANGUAGES, type LanguageCode } from './i18n/languages'
 import * as desktop from './engines/desktop'
 import type { Platform } from './formats/catalog'
 import { saveSettings, type Settings } from './settings'
 import { BUILTIN_THEMES, applyTheme, loadCustomThemes, saveCustomThemes, type Theme } from './theme'
 import { APP_VERSION, RELEASES_URL, REPO_URL } from './version'
+import { startAutoUpdate } from './updater'
 import logo from './assets/logo.png'
 
 const isWindows = typeof navigator !== 'undefined' && /windows/i.test(navigator.userAgent)
@@ -152,6 +152,11 @@ export default function App({ initialSettings }: { initialSettings: Settings }) 
     }
 
     const busy = jobs.some((j) => j.status === 'running' || j.status === 'queued')
+
+    // Mises à jour automatiques et silencieuses (bureau) : jamais pendant une conversion.
+    const busyRef = useRef(busy)
+    busyRef.current = busy
+    useEffect(() => startAutoUpdate(() => busyRef.current), [])
     const convertible = jobs.filter((j) => j.target && j.options.some((o) => o.target === j.target && o.engine) && ['ready', 'error', 'cancelled'].includes(j.status)).length
     const finished = jobs.filter((j) => j.status === 'done').length
     const doneBlobs = jobs.filter((j) => j.status === 'done' && j.output?.kind === 'blob').length
@@ -168,18 +173,12 @@ export default function App({ initialSettings }: { initialSettings: Settings }) 
                     <p className="text-[10px] uppercase tracking-[0.18em] text-muted font-semibold truncate">{t('appSubtitle')}</p>
                 </div>
                 <div className="ms-auto flex items-center gap-1 sm:gap-2">
-                    <label className="relative flex items-center" title={t('language')}>
-                        <Languages size={16} className="absolute start-2 z-10 text-muted pointer-events-none" />
-                        <Select
-                            value={lang}
-                            onChange={(e) => setLang(e.target.value as LanguageCode)}
-                            aria-label={t('language')}
-                            className="ps-7 py-1.5 text-sm max-w-[10.5rem]"
-                            data-testid="language-select"
-                        >
-                            {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.name}</option>)}
-                        </Select>
-                    </label>
+                    <LanguageSelect
+                        value={lang}
+                        onChange={(code) => setLang(code)}
+                        ariaLabel={t('language')}
+                        testId="language-select"
+                    />
                     {!isDesktop && (
                         <ExternalLink href={RELEASES_URL} className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-accent/40 text-accent text-sm font-medium hover:bg-accent/10">
                             <Download size={15} /> {t('downloadApp')}

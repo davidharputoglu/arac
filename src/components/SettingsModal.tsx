@@ -2,9 +2,8 @@ import { useCallback, useRef, useState } from 'react'
 import { Check, Copy, Download, Pencil, Trash2, Upload } from 'lucide-react'
 import { Modal } from './Modal'
 import { ThemeEditor } from './ThemeEditor'
-import { Select } from './Select'
+import { LanguageSelect } from './LanguageSelect'
 import { useI18n } from '../i18n'
-import { LANGUAGES, type LanguageCode } from '../i18n/languages'
 import { applyTheme, parseTheme, type Colors, type Theme } from '../theme'
 import type { Settings } from '../settings'
 import type { EnginesStatus } from '../engines/desktop'
@@ -14,6 +13,8 @@ import { AUTHOR, AUTHOR_EMAIL, ExternalLink } from './Credit'
 
 const BUILTIN_NAMES: Record<string, MessageKey> = {
     turquoise: 'themeTurquoise', noir: 'themeNoir', sombre: 'themeSombre', clair: 'themeClair',
+    'aigue-marine': 'themeAquamarine', emeraude: 'themeEmerald', ambre: 'themeAmber', rubis: 'themeRuby',
+    violet: 'themeViolet', ocean: 'themeOcean', foret: 'themeForest', sable: 'themeSand',
 }
 
 interface Props {
@@ -115,16 +116,13 @@ export function SettingsModal({ open, onClose, settings, update, themes, saveCus
         <Modal open={open} onClose={close} title={t('settings')} wide>
             <div className="space-y-7">
                 <Section title={t('language')}>
-                    <div className="[&>span]:flex [&>span]:w-full">
-                        <Select
-                            value={lang}
-                            onChange={(e) => setLang(e.target.value as LanguageCode)}
-                            className="w-full ps-3 py-2"
-                            data-testid="settings-language"
-                        >
-                            {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.name}</option>)}
-                        </Select>
-                    </div>
+                    <LanguageSelect
+                        value={lang}
+                        onChange={(code) => setLang(code)}
+                        ariaLabel={t('language')}
+                        testId="settings-language"
+                        full
+                    />
                 </Section>
 
                 <Section title={t('theme')}>

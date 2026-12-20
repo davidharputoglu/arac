@@ -79,6 +79,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./scripts/prepare-windows.ps1 -Arch ${{ matrix.arch }}
       - name: Installateur
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         run: npx tauri build --bundles nsis --config src-tauri/release-windows.json
       - name: Renommage
         shell: pwsh
@@ -86,6 +89,8 @@ jobs:
           New-Item -ItemType Directory -Force out | Out-Null
           $exe = Get-ChildItem src-tauri/target/release/bundle/nsis/*.exe | Select-Object -First 1
           Copy-Item $exe.FullName "out/Arac_${{ needs.web.outputs.version }}_windows_${{ matrix.arch }}-setup.exe"
+          $sig = "$($exe.FullName).sig"
+          if (Test-Path $sig) { Copy-Item $sig "out/Arac_${{ needs.web.outputs.version }}_windows_${{ matrix.arch }}-setup.exe.sig" }
       - uses: actions/upload-artifact@v4
         with:
           name: windows-${{ matrix.arch }}
@@ -121,6 +126,8 @@ jobs:
       - name: Paquets
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         run: scripts/ci-build-linux.sh ${{ matrix.arch }}
       - uses: actions/upload-artifact@v4
         with:
@@ -148,8 +155,10 @@ jobs:
       - name: Paquets (conteneur Debian armv7)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         run: |
-          docker run --rm --platform linux/arm/v7 -e GITHUB_TOKEN -v "$PWD:/src" -w /src debian:bookworm \
+          docker run --rm --platform linux/arm/v7 -e GITHUB_TOKEN -e TAURI_SIGNING_PRIVATE_KEY -e TAURI_SIGNING_PRIVATE_KEY_PASSWORD -v "$PWD:/src" -w /src debian:bookworm \
             bash scripts/ci-build-armhf-container.sh
           sudo chown -R "$(id -u):$(id -g)" .
       - uses: actions/upload-artifact@v4
@@ -162,10 +171,13 @@ jobs:
     needs: [web, windows, linux, linux-armhf]
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           path: out
           merge-multiple: true
+      - name: Manifeste des mises à jour (latest.json)
+        run: node scripts/generate-latest-json.mjs ${{ needs.web.outputs.version }} out
       - name: Sommes de contrôle
         run: cd out && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
       - uses: softprops/action-gh-release@v2

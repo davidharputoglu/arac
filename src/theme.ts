@@ -1,5 +1,6 @@
-// Thèmes : 4 intégrés (Turquoise par défaut, Noir, Sombre, Clair) et des
-// thèmes personnalisés que l'utilisateur crée, enregistre, exporte et importe.
+// Thèmes : intégrés (Turquoise par défaut, Noir, Sombre, Clair, Aigue-marine,
+// Émeraude, Ambre, Rubis, Violet, Océan, Forêt, Sable) et thèmes personnalisés
+// que l'utilisateur crée, enregistre, exporte et importe.
 
 export const TOKENS = ['bg', 'surface', 'raised', 'line', 'fg', 'muted', 'accent', 'accent2', 'onaccent', 'danger', 'success', 'warn'] as const
 export type Token = (typeof TOKENS)[number]
@@ -42,6 +43,70 @@ export const BUILTIN_THEMES: Theme[] = [
         colors: {
             bg: '#f4f8f8', surface: '#ffffff', raised: '#eef4f4', line: '#d3e0df',
             fg: '#0f2a2e', muted: '#55716f', accent: '#0d9488', accent2: '#0891b2', onaccent: '#ffffff',
+            danger: '#dc2626', success: '#059669', warn: '#b45309',
+        },
+    },
+    {
+        id: 'aigue-marine', name: 'Aigue-marine', builtin: true,
+        colors: {
+            bg: '#e8fcfa', surface: '#f7fffe', raised: '#d5f5f0', line: '#9eddd2',
+            fg: '#083344', muted: '#3f6a6f', accent: '#0e7490', accent2: '#0f766e', onaccent: '#ffffff',
+            danger: '#dc2626', success: '#059669', warn: '#b45309',
+        },
+    },
+    {
+        id: 'emeraude', name: 'Émeraude', builtin: true,
+        colors: {
+            bg: '#052e22', surface: '#0a3a2c', raised: '#0f4a38', line: '#1c6650',
+            fg: '#e9fbf3', muted: '#9bd0b9', accent: '#34d399', accent2: '#a3e635', onaccent: '#032b20',
+            danger: '#f87171', success: '#4ade80', warn: '#fbbf24',
+        },
+    },
+    {
+        id: 'ambre', name: 'Ambre', builtin: true,
+        colors: {
+            bg: '#2a1708', surface: '#38200c', raised: '#472a10', line: '#6b4423',
+            fg: '#fff3e0', muted: '#e0b78f', accent: '#f59e0b', accent2: '#fb923c', onaccent: '#2a1708',
+            danger: '#f87171', success: '#4ade80', warn: '#fde047',
+        },
+    },
+    {
+        id: 'rubis', name: 'Rubis', builtin: true,
+        colors: {
+            bg: '#2b0a11', surface: '#3a0f18', raised: '#4a1420', line: '#7a2435',
+            fg: '#ffe9ed', muted: '#e8a6b1', accent: '#fb7185', accent2: '#f472b6', onaccent: '#3b0a15',
+            danger: '#fca5a5', success: '#4ade80', warn: '#fbbf24',
+        },
+    },
+    {
+        id: 'violet', name: 'Violet', builtin: true,
+        colors: {
+            bg: '#1a1033', surface: '#241646', raised: '#2f1c58', line: '#4c3485',
+            fg: '#f1ebff', muted: '#c0b0e8', accent: '#a78bfa', accent2: '#e879f9', onaccent: '#1e1040',
+            danger: '#fb7185', success: '#4ade80', warn: '#fbbf24',
+        },
+    },
+    {
+        id: 'ocean', name: 'Océan', builtin: true,
+        colors: {
+            bg: '#041c33', surface: '#082a4a', raised: '#0c375f', line: '#1a4e7e',
+            fg: '#e6f4ff', muted: '#93bfe0', accent: '#38bdf8', accent2: '#60a5fa', onaccent: '#04223c',
+            danger: '#f87171', success: '#34d399', warn: '#fbbf24',
+        },
+    },
+    {
+        id: 'foret', name: 'Forêt', builtin: true,
+        colors: {
+            bg: '#0b1f17', surface: '#102b20', raised: '#163a2b', line: '#285943',
+            fg: '#e9f7ef', muted: '#a4c9b4', accent: '#84cc16', accent2: '#22c55e', onaccent: '#10230c',
+            danger: '#f87171', success: '#34d399', warn: '#fbbf24',
+        },
+    },
+    {
+        id: 'sable', name: 'Sable', builtin: true,
+        colors: {
+            bg: '#fbf6ee', surface: '#fffdf8', raised: '#f3ead9', line: '#e0cdae',
+            fg: '#33261a', muted: '#7a654b', accent: '#b45309', accent2: '#d97706', onaccent: '#ffffff',
             danger: '#dc2626', success: '#059669', warn: '#b45309',
         },
     },

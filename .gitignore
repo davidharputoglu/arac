@@ -9,3 +9,7 @@ src-tauri/gen/schemas/
 src-tauri/windows/LibreOffice.msi
 src-tauri/windows/libreoffice.nsh
 .cargo-armhf/
+
+# Clé privée de signature des mises à jour (ne jamais versionner)
+src-tauri/.arac-updater.key
+src-tauri/*.key

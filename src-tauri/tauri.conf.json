@@ -28,8 +28,20 @@
       "devCsp": null
     }
   },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEJCODcxQUMyOTQ4RUFFMjMKUldRanJvNlV3aHFIdTJYZjJwTVFYSGVvZzEvZUdiQnU0aW5pbHlpZm1sRlE2R1JsT0N1MXd0alYK",
+      "endpoints": [
+        "https://github.com/davidharputoglu/arac/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "quiet"
+      }
+    }
+  },
   "bundle": {
     "active": true,
+    "createUpdaterArtifacts": true,
     "targets": [
       "nsis",
       "deb",
