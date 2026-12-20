@@ -1,4 +1,4 @@
-<!-- METADATA: {"source_path": "scripts/generate-latest-json.mjs", "source_sha": "12a5e5ebb90dff0db10650741abc3436da223790", "extraction_quality": "structural", "model": "gpt-5-mini", "generated_at": "2026-12-20T12:24:17Z", "doc_type": "file"} -->
+<!-- METADATA: {"source_path": "scripts/generate-latest-json.mjs", "source_sha": "4f961201878c2d34c8890febf67743c8f25679b7", "extraction_quality": "structural", "model": "gpt-5-mini", "generated_at": "2026-12-20T13:34:49Z", "doc_type": "file"} -->
 <details>
 <summary>Documentation Metadata (click to expand)</summary>
 
@@ -6,10 +6,10 @@
 {
   "doc_type": "file_overview",
   "file_path": "scripts/generate-latest-json.mjs",
-  "source_hash": "a26245b5f2a8bc439f74d50aca7a7f4884d1152c4b639f1e746dc359109e6352",
-  "last_updated": "2026-12-20T12:23:36.460722+00:00",
-  "git_sha": "12a5e5ebb90dff0db10650741abc3436da223790",
-  "tokens_used": 794,
+  "source_hash": "8f3d2a8ad3f8606cdf3434a3276a4d46849d3bc3f46e1c6f616559be15a66b54",
+  "last_updated": "2026-12-20T13:34:47.727315+00:00",
+  "git_sha": "4f961201878c2d34c8890febf67743c8f25679b7",
+  "tokens_used": 723,
   "complexity_score": 1,
   "estimated_review_time_minutes": 5,
   "external_dependencies": [
@@ -43,7 +43,7 @@
 
 ## Overview
 
-This module is a small Node.js script that works with the filesystem and paths to produce or update a latest.json artifact. At module load it imports core Node APIs for file I/O (existsSync, readFileSync, writeFileSync) and path manipulation (join) and emits a status line to the console indicating the version and the number of platforms processed: `latest.json : version ${version}, ${Object.keys(platforms).length} plateforme(s)`. The script therefore coordinates reading and writing JSON files on disk and reports a concise summary of what it has produced or would produce.
+This module is a small Node.js script that assembles and writes a latest.json file for the project. It uses synchronous filesystem operations from the built-in node:fs module and path joining from node:path to read, check for, and write files on disk. During its run it prints a single-line status message to the console that includes a version identifier and the number of platforms discovered, which indicates the script inspects a platforms collection and a version value as part of its processing.
 
 ## Dependencies
 
@@ -60,16 +60,16 @@ This file is part of the **scripts** directory. View the [directory index](./REA
 
 ## Architecture Notes
 
-- Uses Node.js core modules with the explicit 'node:' specifier for fs and path
-- Performs synchronous filesystem operations (existsSync, readFileSync, writeFileSync)
-- Emits a module-level informational log on load that summarizes version and platform count
+- Uses built-in Node.js modules via the node:fs and node:path specifiers.
+- Performs synchronous file I/O (existsSync, readFileSync, writeFileSync).
+- Emits a single descriptive console.log message with template string interpolation.
 
 ## Maintenance Notes
 
-- Import Node.js core filesystem functions (existsSync, readFileSync, writeFileSync) for synchronous file checks, reads, and writes.
-- Import path joining functionality (join) to construct file system paths robustly.
-- Log a summary message that includes the current version and the count of platforms, formatted as: `latest.json : version ${version}, ${Object.keys(platforms).length} plateforme(s)`.
-- Coordinate generation or updating of a latest.json file by using the imported filesystem and path utilities (reading existing data and writing output).
+- Check for the existence of files on disk using synchronous filesystem APIs.
+- Read file contents synchronously where needed to source data for generating latest.json.
+- Write the generated latest.json output to disk using synchronous write operations.
+- Log a concise status message to the console showing the version and the number of platforms processed.
 
 
 ---

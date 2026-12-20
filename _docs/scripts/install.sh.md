@@ -1,4 +1,4 @@
-<!-- METADATA: {"source_path": "scripts/install.sh", "source_sha": "46de794487f30febf673d3a3a6a3b00380f76a56", "extraction_quality": "raw_source", "model": "gpt-5-mini", "generated_at": "2026-12-20T12:24:17Z", "doc_type": "file"} -->
+<!-- METADATA: {"source_path": "scripts/install.sh", "source_sha": "587ec0ecb604da86ea828727d1c06c523437094d", "extraction_quality": "raw_source", "model": "gpt-5-mini", "generated_at": "2026-12-20T13:34:49Z", "doc_type": "file"} -->
 <details>
 <summary>Documentation Metadata (click to expand)</summary>
 
@@ -6,10 +6,10 @@
 {
   "doc_type": "file_overview",
   "file_path": "scripts/install.sh",
-  "source_hash": "5b9985a804aa7ed37fb6b0fc59aa687a850419f8b840518d351347878dd8cdc7",
-  "last_updated": "2026-12-20T12:23:39.294523+00:00",
-  "git_sha": "46de794487f30febf673d3a3a6a3b00380f76a56",
-  "tokens_used": 2884,
+  "source_hash": "a2c6a9f70e66ccc2f0dc5249a1c14e1161578fc042a6e4d0fa36cff9792113db",
+  "last_updated": "2026-12-20T13:34:49.254988+00:00",
+  "git_sha": "587ec0ecb604da86ea828727d1c06c523437094d",
+  "tokens_used": 2947,
   "complexity_score": 6,
   "estimated_review_time_minutes": 44,
   "external_dependencies": []
@@ -40,7 +40,7 @@
 
 ## Overview
 
-This shell script is the Linux installer for the Araç application. It configures installation parameters, resolves a target release version (with support for an explicit ARAC_VERSION or a mechanism to detect the latest GitHub release), and builds download URLs for release artifacts. The script processes command-line options (language, package format, AppImage directory, documentation conversion, and license acceptance), prints usage help, and provides a localized set of user-facing strings through a load_strings function to present prompts, status messages and legal text in multiple languages. It also prepares environment values such as the repository, version defaults, BASE_URL and the script directory.
+This file is a POSIX-style Bash installer script for the Araç application that automates selecting a release, downloading appropriate artifacts, and installing them on Linux systems. It establishes strict shell safety flags, determines the release version (either a default, a user-specified ARAC_VERSION, or by probing GitHub releases), computes download base URLs and the script directory, and parses command-line options that control language, package format, installation directory, documentation conversion, and acceptance of the license. The script includes a localized string loader to present prompts, status messages, and legal text in multiple languages and provides logic to detect available downloaders (curl or wget) and to handle AppImage/.deb/.rpm/source installation flows.
 
 ## Dependencies
 
@@ -52,20 +52,20 @@ This file is part of the **scripts** directory. View the [directory index](./REA
 
 ## Architecture Notes
 
-- POSIX/Bash installer script using set -euo pipefail for strict error handling
-- Command-line argument parsing implemented with a while/case loop
-- Localization via a load_strings function that selects message sets by language code
-- Version resolution by environment variable override or GitHub releases inspection (curl/wget to detect latest)
-- Construction of a BASE_URL from repository, version and optional ARAC_BASE_URL override
+- POSIX-style bash script with strict safety flags (set -euo pipefail).
+- Localization through a load_strings function using a case statement keyed by language codes.
+- Version resolution that prefers an explicit environment variable, can probe GitHub releases, and falls back to a default.
+- Command-line option parsing using a while loop and case statements; supports long-form GNU-style options.
+- Graceful handling of multiple download tools (curl and wget) for portability.
 - Documentation generated from raw source — no structural extractor was available for this language; descriptions may be less reliable.
 
 ## Maintenance Notes
 
-- Parse command-line options (--lang, --format, --dir, --docs, --accept, -h/--help) and populate corresponding variables used during installation.
-- Determine the Araç version to install, either from ARAC_VERSION, a configured default, or by querying GitHub releases when ARAC_LATEST is enabled, and construct BASE_URL for release artifacts.
-- Provide localized user-visible text and messages via the load_strings function, covering prompts, installation flow, legal notices and error messages in multiple languages.
-- Configure strict shell behavior (set -euo pipefail) and compute SCRIPT_DIR for locating files adjacent to the installer script.
-- Support both curl and wget for remote checks and downloads, and present a help summary when requested.
+- Parse command-line options to set installation parameters (language, format, directory, docs, license acceptance).
+- Determine the target Araç version and construct the release download base URL, supporting an explicit ARAC_VERSION or probing GitHub for the latest release.
+- Locate the script directory and enforce safe shell behavior with set -euo pipefail.
+- Provide localized user-facing strings via the load_strings function to drive prompts, progress messages, and legal/license text.
+- Detect available network download tools (curl/wget) and select packaged artifacts present alongside the script or from the release URL for installation.
 
 ---
 
