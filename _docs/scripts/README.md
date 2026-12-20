@@ -4,12 +4,12 @@
 {
   "doc_type": "directory_index",
   "directory_path": "_docs/scripts",
-  "directory_hash": "02d2f8727745026834199b21c0c8819e9bc2d540e09766a9b54a40952ff9d226",
+  "directory_hash": "31f0f3d0c3d70393645b3dddc2481d5770329c740e3da6d1566666de577852a8",
   "file_count": 4,
   "file_hashes": {
     "ci-build-linux.sh": "4e2ba75b8ddd9bc4",
-    "generate-latest-json.mjs": "00e85d525cffcb65",
-    "install.sh": "5a278ca490f342fd",
+    "generate-latest-json.mjs": "9503c8bf0f171946",
+    "install.sh": "ae0db74a138462a4",
     "install.template.sh": "f9f1548e926cf694"
   }
 }
@@ -23,7 +23,7 @@
 
 # 📁 scripts
 
-> **Purpose:** Holds platform and CI scripting used to build, install, and produce release artifacts for the project on Linux and to generate runtime metadata.
+> **Purpose:** Collection of executable scripts and small utilities used for building, installing, and assembling release metadata for Linux-targeted releases and CI automation.
 > 
 
 ![Organization: Flat](https://img.shields.io/badge/Organization-Flat-blue)
@@ -40,14 +40,14 @@
 
 ## Overview
 
-The scripts directory contains command-line scripts used by development, CI, and installation processes. At the root level there are Linux-focused shell scripts for continuous integration builds (ci-build-linux.sh), an installer for end users (install.sh), a more interactive POSIX/Bash installer template that handles language, target system and license acceptance (install.template.sh), and a small Node.js module (generate-latest-json.mjs) that reads filesystem paths to produce or update a latest.json artifact. These files provide the primary entry points for building the project in CI, installing the Araç application on Linux systems, and generating release metadata used by installers or distribution tooling.
+This directory contains shell- and Node.js-based scripts that support building, packaging, and installing the project for Linux, plus a small metadata assembler used to produce a latest.json release descriptor. At the root level there are CI-oriented scripts (ci-build-linux.sh), installer programs (install.sh and install.template.sh), and a Node.js module (generate-latest-json.mjs) which produces the latest.json metadata used by installers or release tooling.
 
-In addition to the documented root files, this directory also contains other script files (listed elsewhere) that support additional build and packaging workflows for other targets or preparatory steps. Together, the scripts at the root level implement build and install workflows (CI build, installer generation, and installation), while the adjacent support scripts perform related tasks such as preparing platform-specific artifacts and producing legal/translation strings. This directory sits at the intersection between release automation and end-user installation logic: CI scripts produce artifacts consumed by the installer scripts and the generate-latest-json.mjs module helps keep downstream metadata in sync with those artifacts.
+In addition to the documented root files, the directory also contains other scripts and utilities (for example alternate CI/installer variants and localization templates) that are not individually documented here. Together these files provide the automation surface for continuous integration build steps, release metadata generation, and interactive or scripted installation flows. This suite is focused on Linux installers and CI build tasks with one module explicitly implemented as a Node.js ES module for JSON assembly, and the remaining scripts implemented in POSIX-style shell for portability in Linux environments.
 
 
 ### File Organization
 
-Files at the root of this directory are organized by role: CI/build scripts (ci-build-linux.sh), installer/runtime scripts (install.sh, install.template.sh) and a small Node.js utility (generate-latest-json.mjs). This flat layout makes it straightforward to locate executable entry scripts versus supporting helpers; related auxiliary scripts are present in the same directory but are documented separately.
+Root-level scripts are grouped by role rather than deep subfolders: CI build scripts, installer scripts, and a small Node.js utility for release metadata. This flat layout makes it easy to call these scripts directly from CI pipelines and packaging tasks.
 
 ## 📂 All Files
 
@@ -64,13 +64,13 @@ Files at the root of this directory are organized by role: CI/build scripts (ci-
 
 | Dependency | Usage |
 | --- | --- |
-| `POSIX shell / Bash` | Required to execute the shell scripts (ci-build-linux.sh, install.sh, install.template.sh) on Unix-like systems. |
-| `Node.js (ES module support)` | Required to run generate-latest-json.mjs which is an .mjs Node.js script that manipulates filesystem paths and artifacts. |
+| `POSIX shell / Bash` | Required to execute the shell installer and CI scripts (install.sh, install.template.sh, ci-build-linux.sh). |
+| `Node.js` | Needed to run the generate-latest-json.mjs module that assembles and writes latest.json. |
 
 ## Architecture Notes
 
-- Scripts are separated by role (CI, installer, metadata) and kept at the directory root to act as clear entry points for automation and manual execution.
-- A small Node.js utility is used for metadata generation where JSON handling and path manipulation are simpler in JavaScript, while shell scripts handle system-level install and build tasks.
+- Scripts are separated by runtime: POSIX shell for installation and CI tasks, and Node.js for structured JSON assembly. This keeps small, platform-appropriate tools for different responsibilities.
+- Flat organization at the directory root favors quick execution from CI pipelines and direct invocation during packaging or manual testing.
 
 ---
 
