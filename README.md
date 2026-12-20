@@ -127,9 +127,11 @@ You can also download `Arac_0.1.1_install.sh` from the Releases page and run `ba
 
 The web version runs entirely in the visitor's browser inside a small Nginx container. Nothing is sent to the server.
 
-**Docker Compose** (from the project folder):
+**Docker Compose** (from the project folder), with the new command or the old `docker-compose`:
 ```bash
 docker compose up -d --build
+# or, with older versions of Docker Compose:
+docker-compose up -d --build
 ```
 Araç is then available at `http://localhost:8080` (change the port in `docker-compose.yml` if needed).
 
@@ -343,9 +345,11 @@ Vous pouvez aussi télécharger `Arac_0.1.1_install.sh` depuis la page Releases 
 
 La version web tourne entièrement dans le navigateur du visiteur, dans un petit conteneur Nginx. Rien n'est envoyé au serveur.
 
-**Docker Compose** (depuis le dossier du projet) :
+**Docker Compose** (depuis le dossier du projet), avec la nouvelle commande ou l'ancienne `docker-compose` :
 ```bash
 docker compose up -d --build
+# ou, avec les anciennes versions de Docker Compose :
+docker-compose up -d --build
 ```
 Araç est alors disponible sur `http://localhost:8080` (changez le port dans `docker-compose.yml` si besoin).
 
@@ -559,9 +563,11 @@ Seçenekler: `--lang fr|en|…`, `--format deb|rpm|appimage|source`, `--dir KLAS
 
 Web sürümü, ziyaretçinin tarayıcısında küçük bir Nginx kapsayıcısının içinde çalışır. Sunucuya hiçbir şey gönderilmez.
 
-**Docker Compose** (proje klasöründen):
+**Docker Compose** (proje klasöründen), yeni komutla veya eski `docker-compose` ile:
 ```bash
 docker compose up -d --build
+# veya eski Docker Compose sürümleriyle:
+docker-compose up -d --build
 ```
 Araç `http://localhost:8080` adresinde açılır (gerekirse bağlantı noktasını `docker-compose.yml` içinde değiştirin).
 
