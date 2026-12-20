@@ -1,6 +1,6 @@
 # Third-party software / Logiciels tiers
 
-Araç 0.1 © 2026 David HARPUTOGLU is distributed under the GNU GPL v3 or later (see LICENSE).
+Araç 0.1.1 © 2026 David HARPUTOGLU is distributed under the GNU GPL v3 or later (see LICENSE).
 It uses the following free software, which remains the property of its authors and is distributed under its own licence.
 
 | Software | Authors | Licence | Used in |

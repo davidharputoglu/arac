@@ -2,7 +2,7 @@
 // les mises à jour automatiques.
 //
 //   node scripts/generate-latest-json.mjs <version> [dossier] [dépôt]
-//   exemple : node scripts/generate-latest-json.mjs 0.1 out davidharputoglu/arac
+//   exemple : node scripts/generate-latest-json.mjs 0.1.1 out davidharputoglu/arac
 //
 // Le dossier doit contenir les fichiers d'installation et leurs signatures
 // (.sig) produits par « tauri build » avec createUpdaterArtifacts.

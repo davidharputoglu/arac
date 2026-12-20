@@ -3,7 +3,7 @@
 #   Windows x64 / ARM64 (.exe), Linux x86_64 / ARM64 / ARM 32 bits (.deb, .rpm,
 #   .AppImage), script .sh, version web (.zip), code source, sommes SHA-256.
 #
-# Lancement : pousser une étiquette « v0.1 » (git tag v0.1 && git push origin v0.1)
+# Lancement : pousser une étiquette « v0.1.1 » (git tag v0.1.1 && git push origin v0.1)
 # ou bouton « Run workflow » dans l'onglet Actions.
 
 name: Installateurs

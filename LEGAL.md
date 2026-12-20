@@ -1,6 +1,6 @@
 # Araç — Mentions légales / Legal notices
 
-Araç 0.1 — © 2026 David HARPUTOGLU (kasparof57@gmail.com) — GNU GPL v3+
+Araç 0.1.1 — © 2026 David HARPUTOGLU (kasparof57@gmail.com) — GNU GPL v3+
 
 [Français](#fr) · [English](#en) · [Español](#es) · [Português](#pt) · [Italiano](#it) · [Türkçe](#tr) · [Azərbaycanca](#az) · [Oʻzbekcha](#uz) · [Қазақша](#kk) · [Türkmençe](#tk) · [Кыргызча](#ky) · [Татарча](#tt) · [ئۇيغۇرچە](#ug)
 
